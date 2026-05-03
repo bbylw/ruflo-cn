@@ -369,3 +369,7 @@ npx claude-flow@latest plugins install @claude-flow/plugin-agent-federation
 ## 许可证
 
 MIT - [RuvNet](https://github.com/ruvnet)
+
+---
+
+> 汉化自 https://github.com/ruvnet/ruflo
