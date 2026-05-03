@@ -218,6 +218,193 @@
     .cat-devops { color: #60a5fa; }
     .cat-ext { color: #a78bfa; }
 
+    /* === EVOLVED UI === */
+
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #7c6afb 0%, #5eead4 100%);
+      box-shadow: 0 0 12px rgba(124,106,251,0.6);
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* Global cursor halo */
+    .cursor-halo {
+      position: fixed;
+      top: 0; left: 0;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,106,251,0.10) 0%, rgba(94,234,212,0.05) 35%, transparent 60%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      mix-blend-mode: screen;
+      transition: opacity 0.4s ease;
+      will-change: transform;
+    }
+
+    /* Hero constellation canvas */
+    .constellation {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* Animated hero gradient text */
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .gradient-animated {
+      background: linear-gradient(120deg, #7c6afb 0%, #a89bfa 25%, #5eead4 50%, #a89bfa 75%, #7c6afb 100%);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradient-shift 8s ease-in-out infinite;
+    }
+
+    /* Stats counter strip */
+    .stats-strip {
+      background: linear-gradient(90deg, rgba(124,106,251,0.04) 0%, rgba(94,234,212,0.04) 100%);
+      border-top: 1px solid rgba(124,106,251,0.12);
+      border-bottom: 1px solid rgba(124,106,251,0.12);
+    }
+    .stat-num {
+      font-feature-settings: 'tnum';
+      background: linear-gradient(180deg, #fff 0%, #a89bfa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* 3D tilt effect — applied via JS */
+    .spotlight-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Provider marquee */
+    .marquee {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 4rem;
+      animation: marquee-scroll 40s linear infinite;
+      width: max-content;
+    }
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #8a8a9e;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      transition: color 0.3s ease;
+      white-space: nowrap;
+    }
+    .marquee-item:hover { color: #fff; }
+    .marquee-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(124,106,251,0.5);
+      box-shadow: 0 0 8px rgba(124,106,251,0.8);
+    }
+
+    /* Architecture connector glow (vertical) */
+    .arch-line {
+      position: relative;
+      overflow: hidden;
+    }
+    .arch-line::after {
+      content: '';
+      position: absolute;
+      top: -100%; left: 0;
+      width: 100%; height: 50%;
+      background: linear-gradient(to bottom, transparent, #a89bfa);
+      animation: arch-flow 2.4s ease-in-out infinite;
+    }
+    @keyframes arch-flow {
+      0% { top: -100%; }
+      100% { top: 200%; }
+    }
+
+    /* Glass nav blur strengthen */
+    nav.fixed {
+      background: rgba(8,8,12,0.65);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    /* Sparkle pulse for accent dots */
+    @keyframes spark {
+      0%, 100% { opacity: 0.4; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .spark { animation: spark 2.5s ease-in-out infinite; }
+
+    /* Badge shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer-badge {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-badge::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Section heading underline accent */
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #7c6afb);
+    }
+
+    /* Live status pulse for footer */
+    .live-pulse {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #5eead4;
+      box-shadow: 0 0 0 0 rgba(94,234,212,0.7);
+      animation: live-ping 2s ease-out infinite;
+    }
+    @keyframes live-ping {
+      0% { box-shadow: 0 0 0 0 rgba(94,234,212,0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(94,234,212,0); }
+      100% { box-shadow: 0 0 0 0 rgba(94,234,212,0); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -228,6 +415,10 @@
   </style>
 </head>
 <body class="antialiased">
+
+  <!-- Scroll progress + cursor halo -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <div class="cursor-halo" id="cursor-halo" style="opacity:0"></div>
 
   <!-- Navbar -->
   <nav class="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-xl bg-bg/80">
@@ -254,18 +445,22 @@
     <!-- Floating orbs -->
     <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-[120px] animate-float"></div>
     <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-glow/8 rounded-full blur-[100px] animate-float" style="animation-delay: 2s;"></div>
+    <!-- Constellation network -->
+    <canvas id="constellation" class="constellation"></canvas>
 
     <div class="relative z-10 max-w-6xl mx-auto px-6 pt-20 text-center">
       <div class="reveal">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full tag text-xs font-medium mb-8">
-          <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full tag text-xs font-medium mb-8 shimmer-badge">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent spark"></span>
           Claude Code 的多智能体 AI 编排框架
+          <span class="text-text-dim">·</span>
+          <span class="text-cyan-glow">v2.0</span>
         </div>
       </div>
 
       <h1 class="reveal delay-100 font-display font-bold text-5xl md:text-7xl lg:text-8xl tracking-tighter text-white mb-6 leading-[1.05]">
         让智能体<br>
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent via-accent-glow to-cyan-glow glow-text">不只是运行，而是协作</span>
+        <span class="gradient-animated glow-text">不只是运行，而是协作</span>
       </h1>
 
       <p class="reveal delay-200 text-lg md:text-xl text-text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
@@ -309,11 +504,58 @@
     </div>
   </section>
 
+  <!-- Stats Strip -->
+  <section class="stats-strip relative">
+    <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="reveal">
+        <div class="font-display font-bold text-4xl md:text-5xl tracking-tighter stat-num" data-counter="100" data-suffix="+">0</div>
+        <div class="text-text-muted text-xs uppercase tracking-widest mt-2">专业智能体</div>
+      </div>
+      <div class="reveal delay-100">
+        <div class="font-display font-bold text-4xl md:text-5xl tracking-tighter stat-num" data-counter="32" data-suffix="">0</div>
+        <div class="text-text-muted text-xs uppercase tracking-widest mt-2">原生插件</div>
+      </div>
+      <div class="reveal delay-200">
+        <div class="font-display font-bold text-4xl md:text-5xl tracking-tighter stat-num" data-counter="89" data-suffix="%">0</div>
+        <div class="text-text-muted text-xs uppercase tracking-widest mt-2">路由准确率</div>
+      </div>
+      <div class="reveal delay-300">
+        <div class="font-display font-bold text-4xl md:text-5xl tracking-tighter stat-num" data-counter="12500" data-suffix="x">0</div>
+        <div class="text-text-muted text-xs uppercase tracking-widest mt-2">向量搜索加速</div>
+      </div>
+    </div>
+
+    <!-- Provider marquee -->
+    <div class="border-t border-white/5 py-6 marquee">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dot"></span>Anthropic Claude</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>OpenAI GPT</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Google Gemini</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Cohere</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Ollama</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>MCP Protocol</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>AgentDB · HNSW</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>SONA Neural</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Federation mTLS</span>
+        <!-- duplicate for seamless loop -->
+        <span class="marquee-item"><span class="marquee-dot"></span>Anthropic Claude</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>OpenAI GPT</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Google Gemini</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Cohere</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Ollama</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>MCP Protocol</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>AgentDB · HNSW</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>SONA Neural</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Federation mTLS</span>
+      </div>
+    </div>
+  </section>
+
   <!-- Why Ruflo -->
   <section class="relative py-32 bg-bg">
     <div class="max-w-7xl mx-auto px-6">
       <div class="reveal mb-20">
-        <span class="text-accent text-sm font-semibold tracking-wider uppercase">为什么选择 Ruflo</span>
+        <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">为什么选择 Ruflo</span>
         <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
           一个命令，<br><span class="text-text-muted">神经系统即刻就绪</span>
         </h2>
@@ -382,7 +624,7 @@
     <div class="absolute inset-0 bg-mesh opacity-50"></div>
     <div class="max-w-5xl mx-auto px-6 relative z-10">
       <div class="reveal text-center mb-20">
-        <span class="text-accent text-sm font-semibold tracking-wider uppercase">架构概览</span>
+        <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">架构概览</span>
         <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
           分层编排，<span class="text-text-muted">层层智能</span>
         </h2>
@@ -472,7 +714,7 @@
   <section id="features" class="relative py-32 bg-bg">
     <div class="max-w-7xl mx-auto px-6">
       <div class="reveal mb-16">
-        <span class="text-accent text-sm font-semibold tracking-wider uppercase">核心能力</span>
+        <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">核心能力</span>
         <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
           你将获得什么
         </h2>
@@ -555,7 +797,7 @@
     <div class="absolute inset-0 bg-mesh opacity-30"></div>
     <div class="max-w-7xl mx-auto px-6 relative z-10">
       <div class="reveal mb-16">
-        <span class="text-accent text-sm font-semibold tracking-wider uppercase">插件生态</span>
+        <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">插件生态</span>
         <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
           32 个原生插件，<span class="text-text-muted">无限扩展</span>
         </h2>
@@ -666,7 +908,7 @@
   <section id="federation" class="relative py-32 bg-bg">
     <div class="max-w-7xl mx-auto px-6">
       <div class="reveal mb-16">
-        <span class="text-accent text-sm font-semibold tracking-wider uppercase">智能体联邦</span>
+        <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">智能体联邦</span>
         <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
           智能体的 Slack
         </h2>
@@ -725,7 +967,7 @@
     <div class="absolute inset-0 bg-mesh opacity-30"></div>
     <div class="max-w-4xl mx-auto px-6 relative z-10">
       <div class="reveal text-center mb-16">
-        <span class="text-accent text-sm font-semibold tracking-wider uppercase">对比</span>
+        <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">对比</span>
         <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
           有 Ruflo <span class="text-text-muted">vs</span> 没有
         </h2>
@@ -791,7 +1033,7 @@
   <section id="start" class="relative py-32 bg-bg">
     <div class="max-w-5xl mx-auto px-6">
       <div class="reveal text-center mb-16">
-        <span class="text-accent text-sm font-semibold tracking-wider uppercase">快速开始</span>
+        <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">快速开始</span>
         <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
           一个命令，<span class="text-text-muted">即刻启动</span>
         </h2>
@@ -888,7 +1130,14 @@ claude mcp add ruflo -- npx -y @claude-flow/cli@latest</pre>
       <div class="divider mb-8"></div>
 
       <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-text-dim">
-        <p> MIT - <a href="https://github.com/ruvnet" class="hover:text-accent transition-colors">RuvNet</a></p>
+        <div class="flex items-center gap-4">
+          <span class="inline-flex items-center gap-2">
+            <span class="live-pulse"></span>
+            <span class="text-cyan-glow">系统在线</span>
+          </span>
+          <span class="text-text-dim">·</span>
+          <p>MIT — <a href="https://github.com/ruvnet" class="hover:text-accent transition-colors">RuvNet</a></p>
+        </div>
         <div class="flex items-center gap-6">
           <a href="https://flo.ruv.io/" class="hover:text-accent transition-colors">Web UI 测试版</a>
           <a href="https://goal.ruv.io/" class="hover:text-accent transition-colors">目标规划器</a>
@@ -899,37 +1148,191 @@ claude mcp add ruflo -- npx -y @claude-flow/cli@latest</pre>
   </footer>
 
   <script>
-    // Spotlight card mouse tracking
-    const spotlightContainer = document.getElementById('spotlight-container');
-    if (spotlightContainer) {
-      spotlightContainer.addEventListener('mousemove', (e) => {
-        const cards = spotlightContainer.querySelectorAll('.spotlight-card');
-        cards.forEach(card => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-        });
-      });
-    }
-    // Also apply to all spotlight cards globally
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ============ Spotlight + 3D tilt cards ============ */
     document.querySelectorAll('.spotlight-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${mx}px`);
+        card.style.setProperty('--mouse-y', `${my}px`);
+        if (!reduceMotion) {
+          const cx = rect.width / 2;
+          const cy = rect.height / 2;
+          const rx = ((my - cy) / cy) * -3;  // max 3deg
+          const ry = ((mx - cx) / cx) * 3;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
       });
     });
 
-    // Scroll reveal
+    /* ============ Scroll reveal ============ */
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
+          // Trigger counter when stat strip enters
+          const counter = entry.target.querySelector('[data-counter]');
+          if (counter && !counter.dataset.done) animateCounter(counter);
         }
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ============ Animated number counters ============ */
+    function animateCounter(el) {
+      el.dataset.done = '1';
+      const target = parseInt(el.dataset.counter, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1600;
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min((now - start) / duration, 1);
+        // easeOutCubic
+        const eased = 1 - Math.pow(1 - t, 3);
+        const v = Math.floor(target * eased);
+        el.textContent = v.toLocaleString() + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toLocaleString() + suffix;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* ============ Scroll progress bar ============ */
+    const sp = document.getElementById('scroll-progress');
+    function updateScroll() {
+      const h = document.documentElement;
+      const total = h.scrollHeight - h.clientHeight;
+      const pct = total > 0 ? (h.scrollTop / total) * 100 : 0;
+      sp.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+
+    /* ============ Cursor halo ============ */
+    const halo = document.getElementById('cursor-halo');
+    let haloX = window.innerWidth / 2, haloY = window.innerHeight / 2;
+    let curX = haloX, curY = haloY;
+    window.addEventListener('mousemove', (e) => {
+      haloX = e.clientX;
+      haloY = e.clientY;
+      halo.style.opacity = '1';
+    });
+    window.addEventListener('mouseleave', () => { halo.style.opacity = '0'; });
+    function animateHalo() {
+      curX += (haloX - curX) * 0.12;
+      curY += (haloY - curY) * 0.12;
+      halo.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
+      requestAnimationFrame(animateHalo);
+    }
+    if (!reduceMotion) animateHalo();
+
+    /* ============ Hero constellation network ============ */
+    const canvas = document.getElementById('constellation');
+    if (canvas && !reduceMotion) {
+      const ctx = canvas.getContext('2d');
+      let W, H, dpr;
+      const NODES = [];
+      const NODE_COUNT = window.innerWidth < 768 ? 24 : 48;
+      let mouseX = -9999, mouseY = -9999;
+
+      function resize() {
+        dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        W = rect.width;
+        H = rect.height;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.scale(dpr, dpr);
+      }
+      function init() {
+        NODES.length = 0;
+        for (let i = 0; i < NODE_COUNT; i++) {
+          NODES.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: (Math.random() - 0.5) * 0.25,
+            r: 1.2 + Math.random() * 1.6,
+            hue: Math.random() < 0.7 ? 'accent' : 'cyan'
+          });
+        }
+      }
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        // Draw connections
+        for (let i = 0; i < NODES.length; i++) {
+          for (let j = i + 1; j < NODES.length; j++) {
+            const a = NODES[i], b = NODES[j];
+            const dx = a.x - b.x, dy = a.y - b.y;
+            const d2 = dx * dx + dy * dy;
+            const max = 140 * 140;
+            if (d2 < max) {
+              const o = (1 - d2 / max) * 0.35;
+              ctx.strokeStyle = `rgba(124,106,251,${o})`;
+              ctx.lineWidth = 0.6;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+        // Draw nodes
+        for (const n of NODES) {
+          // Mouse attraction
+          const mdx = mouseX - n.x, mdy = mouseY - n.y;
+          const md2 = mdx * mdx + mdy * mdy;
+          if (md2 < 22500) {
+            const f = (1 - md2 / 22500) * 0.04;
+            n.vx += mdx * f * 0.01;
+            n.vy += mdy * f * 0.01;
+          }
+          n.x += n.vx;
+          n.y += n.vy;
+          // Friction
+          n.vx *= 0.985;
+          n.vy *= 0.985;
+          // Bounce
+          if (n.x < 0 || n.x > W) n.vx *= -1;
+          if (n.y < 0 || n.y > H) n.vy *= -1;
+          n.x = Math.max(0, Math.min(W, n.x));
+          n.y = Math.max(0, Math.min(H, n.y));
+
+          const color = n.hue === 'cyan' ? '94,234,212' : '124,106,251';
+          // Glow
+          const grd = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 6);
+          grd.addColorStop(0, `rgba(${color},0.6)`);
+          grd.addColorStop(1, `rgba(${color},0)`);
+          ctx.fillStyle = grd;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r * 6, 0, Math.PI * 2);
+          ctx.fill();
+          // Core
+          ctx.fillStyle = `rgba(${color},0.95)`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      const heroSection = canvas.parentElement;
+      heroSection.addEventListener('mousemove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        mouseX = e.clientX - r.left;
+        mouseY = e.clientY - r.top;
+      });
+      heroSection.addEventListener('mouseleave', () => { mouseX = mouseY = -9999; });
+      window.addEventListener('resize', () => { resize(); init(); });
+      resize();
+      init();
+      draw();
+    }
   </script>
 </body>
 </html>
