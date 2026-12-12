@@ -1,5 +1,4 @@
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 type CounterEl = HTMLElement & { dataset: { done?: string; counter?: string; suffix?: string } };
 
@@ -56,28 +55,6 @@ document.querySelectorAll<HTMLElement>('.code-block').forEach((block) => {
   block.append(button);
 });
 
-/* ============ Spotlight + 3D tilt cards ============ */
-document.querySelectorAll<HTMLElement>('.spotlight-card').forEach((card) => {
-  if (!finePointer) return;
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    card.style.setProperty('--mouse-x', `${mx}px`);
-    card.style.setProperty('--mouse-y', `${my}px`);
-    if (!reduceMotion) {
-      const cx = rect.width / 2;
-      const cy = rect.height / 2;
-      const rx = ((my - cy) / cy) * -3; // max 3deg
-      const ry = ((mx - cx) / cx) * 3;
-      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-    }
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-  });
-});
-
 /* ============ Animated number counters ============ */
 function animateCounter(el: CounterEl) {
   el.dataset.done = '1';
@@ -85,17 +62,31 @@ function animateCounter(el: CounterEl) {
   const suffix = el.dataset.suffix ?? '';
   if (reduceMotion) {
     el.textContent = target.toLocaleString() + suffix;
+    if (suffix) {
+      const s = document.createElement('span');
+      s.className = 'suffix';
+      el.textContent = target.toLocaleString();
+      el.appendChild(s);
+      s.textContent = suffix;
+    }
     return;
   }
-  const duration = 1600;
+  const duration = 1400;
   const start = performance.now();
+  const suffixEl = document.createElement('span');
+  suffixEl.className = 'suffix';
+  suffixEl.textContent = suffix;
   function tick(now: number) {
     const t = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
     const v = Math.floor(target * eased);
-    el.textContent = v.toLocaleString() + suffix;
+    el.textContent = v.toLocaleString();
+    if (suffix) el.appendChild(suffixEl);
     if (t < 1) requestAnimationFrame(tick);
-    else el.textContent = target.toLocaleString() + suffix;
+    else {
+      el.textContent = target.toLocaleString();
+      if (suffix) el.appendChild(suffixEl);
+    }
   }
   requestAnimationFrame(tick);
 }
@@ -112,7 +103,7 @@ const observer = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.1, rootMargin: '0px 0px -50px 0px' },
+  { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
 );
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
@@ -140,10 +131,7 @@ function updateScroll() {
   const total = h.scrollHeight - h.clientHeight;
   const pct = total > 0 ? (h.scrollTop / total) * 100 : 0;
   if (sp) sp.style.width = pct + '%';
-  if (toTop) {
-    toTop.hidden = h.scrollTop < 640;
-    toTop.style.setProperty('--p', pct.toFixed(1));
-  }
+  if (toTop) toTop.hidden = h.scrollTop < 640;
   if (siteHeader) siteHeader.classList.toggle('is-scrolled', h.scrollTop > 24);
 }
 
@@ -195,177 +183,4 @@ if (navSections.length) {
     { rootMargin: '-20% 0px -55% 0px', threshold: [0.05, 0.3, 0.6] },
   );
   navSections.forEach(({ target }) => navObserver.observe(target));
-}
-
-/* ============ Cursor halo ============ */
-const halo = document.getElementById('cursor-halo');
-let haloX = window.innerWidth / 2;
-let haloY = window.innerHeight / 2;
-let curX = haloX;
-let curY = haloY;
-let haloFrame = 0;
-
-if (halo && finePointer && !reduceMotion) {
-  window.addEventListener(
-    'mousemove',
-    (e) => {
-      haloX = e.clientX;
-      haloY = e.clientY;
-      halo.style.opacity = '1';
-      if (!haloFrame) haloFrame = requestAnimationFrame(animateHalo);
-    },
-    { passive: true },
-  );
-  window.addEventListener('mouseleave', () => {
-    halo.style.opacity = '0';
-  });
-}
-
-function animateHalo() {
-  haloFrame = 0;
-  curX += (haloX - curX) * 0.12;
-  curY += (haloY - curY) * 0.12;
-  if (halo) halo.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
-  const still = Math.abs(haloX - curX) < 0.5 && Math.abs(haloY - curY) < 0.5;
-  if (!still) haloFrame = requestAnimationFrame(animateHalo);
-}
-
-/* ============ Hero constellation network ============ */
-type Node = { x: number; y: number; vx: number; vy: number; r: number; hue: 'accent' | 'cyan' };
-
-const canvas = document.getElementById('constellation') as HTMLCanvasElement | null;
-if (canvas && !reduceMotion) {
-  const ctx = canvas.getContext('2d');
-  let W = 0;
-  let H = 0;
-  let raf = 0;
-  let onScreen = true;
-  const NODES: Node[] = [];
-  const NODE_COUNT = window.innerWidth < 768 ? 16 : 40;
-  let mouseX = -9999;
-  let mouseY = -9999;
-
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas!.getBoundingClientRect();
-    W = rect.width;
-    H = rect.height;
-    canvas!.width = Math.round(W * dpr);
-    canvas!.height = Math.round(H * dpr);
-    ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function init() {
-    NODES.length = 0;
-    for (let i = 0; i < NODE_COUNT; i++) {
-      NODES.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
-        r: 1.2 + Math.random() * 1.6,
-        hue: Math.random() < 0.7 ? 'accent' : 'cyan',
-      });
-    }
-  }
-  function render() {
-    const c = ctx!;
-    c.clearRect(0, 0, W, H);
-    for (let i = 0; i < NODES.length; i++) {
-      for (let j = i + 1; j < NODES.length; j++) {
-        const a = NODES[i];
-        const b = NODES[j];
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-        const d2 = dx * dx + dy * dy;
-        const max = 140 * 140;
-        if (d2 < max) {
-          const o = (1 - d2 / max) * 0.35;
-          c.strokeStyle = `rgba(124,106,251,${o})`;
-          c.lineWidth = 0.6;
-          c.beginPath();
-          c.moveTo(a.x, a.y);
-          c.lineTo(b.x, b.y);
-          c.stroke();
-        }
-      }
-    }
-    for (const n of NODES) {
-      const mdx = mouseX - n.x;
-      const mdy = mouseY - n.y;
-      const md2 = mdx * mdx + mdy * mdy;
-      if (md2 < 22500) {
-        const f = (1 - md2 / 22500) * 0.04;
-        n.vx += mdx * f * 0.01;
-        n.vy += mdy * f * 0.01;
-      }
-      n.x += n.vx;
-      n.y += n.vy;
-      n.vx *= 0.985;
-      n.vy *= 0.985;
-      if (n.x < 0 || n.x > W) n.vx *= -1;
-      if (n.y < 0 || n.y > H) n.vy *= -1;
-      n.x = Math.max(0, Math.min(W, n.x));
-      n.y = Math.max(0, Math.min(H, n.y));
-
-      const color = n.hue === 'cyan' ? '94,234,212' : '124,106,251';
-      const grd = c.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 6);
-      grd.addColorStop(0, `rgba(${color},0.6)`);
-      grd.addColorStop(1, `rgba(${color},0)`);
-      c.fillStyle = grd;
-      c.beginPath();
-      c.arc(n.x, n.y, n.r * 6, 0, Math.PI * 2);
-      c.fill();
-      c.fillStyle = `rgba(${color},0.95)`;
-      c.beginPath();
-      c.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      c.fill();
-    }
-  }
-  function frame() {
-    raf = 0;
-    if (!onScreen || document.hidden) return;
-    render();
-    raf = requestAnimationFrame(frame);
-  }
-  function kick() {
-    if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(frame);
-  }
-
-  const heroSection = canvas.parentElement!;
-  heroSection.addEventListener(
-    'mousemove',
-    (e) => {
-      const r = canvas.getBoundingClientRect();
-      mouseX = e.clientX - r.left;
-      mouseY = e.clientY - r.top;
-    },
-    { passive: true },
-  );
-  heroSection.addEventListener('mouseleave', () => {
-    mouseX = mouseY = -9999;
-  });
-
-  new IntersectionObserver(
-    ([entry]) => {
-      onScreen = entry.isIntersecting;
-      kick();
-    },
-    { threshold: 0 },
-  ).observe(heroSection);
-
-  document.addEventListener('visibilitychange', kick);
-
-  let resizeTimer = 0;
-  window.addEventListener('resize', () => {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
-      resize();
-      init();
-      kick();
-    }, 150);
-  });
-
-  resize();
-  init();
-  kick();
 }
