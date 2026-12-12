@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Ruflo 中文站 — Ruflo 上游文档的中文翻译与介绍页",
+  "description": "Ruflo — Claude Code 与 Codex 的智能体元框架",
   "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
