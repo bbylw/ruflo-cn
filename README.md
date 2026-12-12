@@ -1,267 +1,317 @@
 <div align="center">
 
-[![Ruflo Banner](https://raw.githubusercontent.com/ruvnet/ruflo/main/ruflo/assets/ruflo-small.jpeg)](https://flo.ruv.io/)
-
-[![✨ Try the UI Beta — flo.ruv.io](https://img.shields.io/badge/✨_Try_the_UI_Beta-flo.ruv.io-6366f1?style=for-the-badge&logoColor=white&logo=svelte)](https://flo.ruv.io/)
-[![🎯 Goal Planner — goal.ruv.io](https://img.shields.io/badge/🎯_Goal_Planner-goal.ruv.io-8b5cf6?style=for-the-badge&logoColor=white&logo=react)](https://goal.ruv.io/)
-[![🤖 Live Agents — goal.ruv.io/agents](https://img.shields.io/badge/🤖_Live_Agents-goal.ruv.io%2Fagents-10b981?style=for-the-badge&logoColor=white&logo=react)](https://goal.ruv.io/agents)
-
-[![Star on GitHub](https://img.shields.io/github/stars/ruvnet/claude-flow?style=for-the-badge&logo=github&color=gold)](https://github.com/ruvnet/claude-flow)
-[![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-green?style=for-the-badge&logo=anthropic)](https://github.com/ruvnet/claude-flow)
-
 # Ruflo
 
-**Claude Code 的多智能体 AI 编排框架**
+**Claude Code 与 Codex 的智能体元框架**
 
 </div>
 
-跨机器、团队和信任边界编排 100+ 个专业 AI 智能体。Ruflo 为 Claude Code 增加了协调集群、自学习记忆、联邦通信和企业级安全——让智能体不只是运行，而是协作。
+跨机器、团队和信任边界编排 100+ 个专业智能体。Ruflo 为 Claude Code 与 Codex 加了一层执行层：协调集群、自学习记忆、联邦通信和企业级安全。
 
-### 为什么选择 Ruflo？
+> **智能体 = 模型 + 载体。** 模型负责写，载体给它工具、记忆、循环、沙箱和控制，它才能真正干活。Ruflo 就是这层载体。所以智能体不只是运行，而是协作。
 
-> Claude Flow 现在更名为 Ruflo——由 rUv 命名，他热爱 Rust、心流状态，以及构建那些感觉必然会发生的事物。"Ru" 代表 Ruv，"flo" 代表 flow。底层由 Rust 编写的 WASM 内核驱动策略引擎、嵌入向量和证明系统。
-
-
-### Ruflo 能做什么
-
-一个 `init` 命令就能让 Claude Code 拥有神经系统：智能体自组织成集群，从每个任务中学习，跨会话记忆，并且——通过联邦——安全地与其他机器上的智能体通信，而不会泄露数据。你继续写代码，Ruflo 处理协调。
-
-```
-自学习 / 自优化智能体架构
-
-用户 --> Ruflo (CLI/MCP) --> 路由器 --> 集群 --> 智能体 --> 记忆 --> LLM 提供商
-                          ^                           |
-                          +---- 学习循环 <-------------+
-```
-
-> **Ruflo 新手？** 你不需要学习 314 个 MCP 工具或 26 个 CLI 命令。`init` 之后，只需正常使用 Claude Code——钩子系统会自动路由任务、从成功模式中学习，并在后台协调智能体。
+> 本站是上游 [ruvnet/ruflo](https://github.com/ruvnet/ruflo) 的中文翻译，内容跟随上游 `main` 分支。原文以英文 README 为准。
 
 ---
 
-[![Ruflo Plugins](https://raw.githubusercontent.com/ruvnet/ruflo/main/ruflo-plugins.gif)](https://github.com/ruvnet/ruflo/blob/main/ruflo-plugins.gif)
+## 运行第一个任务
 
-## 快速开始
-
-### Claude Code 插件（推荐）
-
-将 Ruflo 作为原生 Claude Code 插件安装——直接添加技能、命令、智能体和 MCP 工具：
+在你的项目目录里运行：
 
 ```bash
-# 添加市场
-/plugin marketplace add ruvnet/ruflo
-
-# 安装核心 + 所需的插件
-/plugin install ruflo-core@ruflo
-/plugin install ruflo-swarm@ruflo
-/plugin install ruflo-autopilot@ruflo
-/plugin install ruflo-federation@ruflo
+npx ruflo@latest init
 ```
 
-<details>
-<summary><strong>全部 32 个插件</strong></summary>
+然后在同一目录打开 Claude Code，给它一个真实任务，例如：
 
-#### 核心与编排
+```text
+Use a ruflo swarm to review this repo: find the riskiest module, write tests for it, and summarise what you changed.
+```
 
-| 插件 | 功能 |
-|--------|-------------|
-| **ruflo-core** | 基础——服务器、健康检查、插件发现 |
-| **ruflo-swarm** | 将多个智能体作为团队协调 |
-| **ruflo-autopilot** | 让智能体在循环中自主运行 |
-| **ruflo-loop-workers** | 定时调度后台任务 |
-| **ruflo-workflows** | 可复用的多步骤任务模板 |
-| **ruflo-federation** | 不同机器上的智能体安全协作 |
+`init` 会把 Ruflo 的智能体、钩子、记忆和 MCP 服务器写进项目，Claude Code 下次启动就能用上。Codex 和其他 MCP 客户端也可以用：把它指向 `npx -y ruflo@latest mcp start`。
 
-#### 记忆与知识
+**检查结果。** 让智能体说出它选的模块、贴出它加的测试，并报告测试命令和结果。然后自己看一遍项目里的 diff。
 
-| 插件 | 功能 |
-|--------|-------------|
-| **ruflo-agentdb** | 用于智能体记忆的快速向量数据库 |
-| **ruflo-rag-memory** | 智能检索——混合搜索、图跳转、多样性排序 |
-| **ruflo-rvf** | 跨会话保存和恢复智能体记忆 |
-| **ruflo-ruvector** | [`ruvector`](https://npmjs.com/package/ruvector) — GPU 加速搜索、Graph RAG、103 个工具 |
-| **ruflo-knowledge-graph** | 构建和遍历实体关系图 |
+### 其他安装方式
 
-#### 智能与学习
+有**两条很不一样的安装路径**，按需要选：
 
-| 插件 | 功能 |
-|--------|-------------|
-| **ruflo-intelligence** | 智能体从过去的成功中学习并变得更聪明 |
-| **ruflo-daa** | 动态智能体行为和认知模式 |
-| **ruflo-ruvllm** | 运行本地 LLM（Ollama 等）并智能路由 |
-| **ruflo-goals** | 将大目标分解为计划并跟踪进度 |
+| | **Claude Code 插件** | **CLI 安装（`npx ruflo init`）** |
+|---|---|---|
+| 给你什么 | 斜杠命令 + 少量技能 + 每个插件自己的智能体定义 | 完整的 Ruflo 循环——98 个智能体、60+ 命令、30 个技能、MCP 服务器、钩子、守护进程 |
+| 写进工作区的文件 | **零** | `.claude/`、`.claude-flow/`、`CLAUDE.md`、辅助脚本、设置 |
+| 注册 MCP 服务器 | 只有装了 `ruflo-core` 才会（它自带 `.mcp.json`），其他插件多数不会 | 会 |
+| 安装钩子 | 不会 | 会 |
+| 适合谁 | 想试某个插件的命令，不想做完整安装 | 生产使用——所有功能按文档工作 |
 
-#### 代码质量与测试
+**只用 Claude Code 插件。** 这条路装核心工具、可视化控制台和运行时 mod，不往项目里加文件。需要 Claude Code **2.1.287 或更高版本**。在 Claude Code 里运行：
 
-| 插件 | 功能 |
-|--------|-------------|
-| **ruflo-testgen** | 发现缺失的测试并自动生成 |
-| **ruflo-browser** | 使用 Playwright 自动化浏览器测试 |
-| **ruflo-jujutsu** | 分析 git diff、评估风险、建议审查者 |
-| **ruflo-docs** | 自动生成和维护文档 |
+```text
+/plugin marketplace add ruvnet/ruflo
+/plugin install ruflo-core@ruflo
+/plugin install ruflo-console@ruflo
+/plugin install ruflo-mods@ruflo
+/reload-plugins
+/ruflo
+```
 
-#### 安全与合规
+在 Claude Code 2.1.292 或更高版本的终端里：`claude plugin install ruflo-core@ruflo --marketplace ruvnet/ruflo`。mod 以你的账号权限运行，装之前请先看代码。
 
-| 插件 | 功能 |
-|--------|-------------|
-| **ruflo-security-audit** | 扫描漏洞和 CVE |
-| **ruflo-aidefence** | 阻止提示注入、检测 PII、安全扫描 |
+**Codex 或其他 MCP 客户端，不做项目初始化。** 配置命令 `npx`，参数 `["-y", "ruflo@latest", "mcp", "start"]`。要交互式初始化项目，运行 `npx ruflo@latest init wizard`。
 
-#### 架构与方法论
+**纯终端。** 控制台也可以单独跑，不需要 Claude Code：`npx ruflo tui`。加 `--plain` 只打印一帧，方便脚本使用。
 
-| 插件 | 功能 |
-|--------|-------------|
-| **ruflo-adr** | 用活记录跟踪架构决策 |
-| **ruflo-ddd** | 脚手架领域驱动设计——上下文、聚合、事件 |
-| **ruflo-sparc** | 带质量门的引导式 5 阶段开发方法论 |
-
-#### DevOps 与可观测性
-
-| 插件 | 功能 |
-|--------|-------------|
-| **ruflo-migrations** | 安全管理数据库架构变更 |
-| **ruflo-observability** | 结构化日志、追踪和指标一站式 |
-| **ruflo-cost-tracker** | 跟踪 token 使用、设置预算、获取成本警报 |
-
-#### 可扩展性
-
-| 插件 | 功能 |
-|--------|-------------|
-| **ruflo-wasm** | 运行沙盒化的 WebAssembly 智能体 |
-| **ruflo-plugin-creator** | 脚手架、验证和发布你自己的插件 |
-
-#### 领域专用
-
-| 插件 | 功能 |
-|--------|-------------|
-| **ruflo-iot-cognitum** | IoT 设备管理——信任评分、异常检测、设备群 |
-| **ruflo-neural-trader** | [`neural-trader`](https://npmjs.com/package/neural-trader) — AI 交易，4 个智能体、回测、112+ 工具 |
-| **ruflo-market-data** | 摄取市场数据、向量化 OHLCV、检测模式 |
-
-</details>
+`ruflo-core` 会注册自己的 MCP 服务器，它的工具用 `mcp__plugin_ruflo-core_ruflo__` 前缀。
 
 ### CLI 安装
 
-```bash
-# 一键安装
-curl -fsSL https://cdn.jsdelivr.net/gh/ruvnet/ruflo@main/scripts/install.sh | bash
+**macOS / Linux / WSL / Git-Bash：**
 
-# 或通过 npx
-npx ruflo@latest init --wizard
+```bash
+# 一行安装（只支持 POSIX shell，Windows 见下）
+curl -fsSL https://cdn.jsdelivr.net/gh/ruvnet/ruflo@main/scripts/install.sh | bash
+```
+
+**所有平台（包括原生 Windows PowerShell / cmd）：**
+
+```bash
+# 交互式安装向导，各平台行为一致
+npx ruflo@latest init wizard
+
+# 快速非交互初始化
+# npx ruflo@latest init
 
 # 或全局安装
 npm install -g ruflo@latest
 ```
 
+> 💡 **Windows 用户：** `curl ... | bash` 需要 POSIX shell（Git-Bash、WSL、MSYS）。`npx ruflo@latest init wizard` 在 PowerShell 和 cmd 里原生可用。如果报 `'bash' is not recognized`，改用 `npx` 那行，两者最后跑的是同一个 init 流程。
+
 ### MCP 服务器
 
 ```bash
 # 在 Claude Code 中添加 Ruflo 作为 MCP 服务器
-claude mcp add ruflo -- npx -y @claude-flow/cli@latest
+claude mcp add claude-flow -- npx ruflo@latest mcp start
 ```
+
+要静态检查本地应用和二进制文件，见 [ruRE 插件指南](https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-rure/README.md)。
+
+**Grok Build：** `npx ruflo init --grok` 只写项目里的宿主界面（`.grok/`、团队总线、操作手册），不写项目外的任何东西；加 `--dry-run` 可以先预览。
+
+**Google Antigravity（agy）：** `npx ruflo init --antigravity` 往 `.agents/hooks.json` 写一套 ruflo 钩子，加上钩子脚本、`.agents/rules/ruflo.md` 和 `.agents/skills/` 里的 12 个核心技能；文件里已有的钩子会保留。加 `--antigravity-mcp` 注册 MCP 服务器（agy 按用户存，不按项目存）。
 
 ---
 
-## 你将获得
+## Mission Control
+
+在 Claude Code 打开 `/ruflo`，监控智能体工作、检查一次运行，或者让 Claude 获得操作控制台的权限。
+
+| 任务 | 你能做什么 |
+| --- | --- |
+| 监控工作 | 跟踪工作流、智能体、模型、token 用量和成本 |
+| 检查运行 | 搜索日志与结果、分流失败、重放一次运行、对比不同结果 |
+| 定制控制台 | 预览 Orbital、在六套配色间切换、保存主题或导入主题 JSON |
+| 控制 Claude 的权限 | 在**设置 → Claude 控制**里选权限级别和审批模式，每个动作都在实时日志里 |
+
+### 安装并打开控制台
+
+用 Claude Code **2.1.287 或更高版本**。mod 以你的账号权限运行，装之前请先看代码。
+
+```text
+/plugin marketplace add ruvnet/ruflo
+/plugin install ruflo-console@ruflo
+/plugin install ruflo-mods@ruflo
+/reload-plugins
+```
+
+打开 `/plugin` 检查启用的 mod，再打开 `/ruflo` 启动控制台。如果项目是用 CLI 初始化的，先运行 `npx ruflo init`，重启 Claude Code，再打开 `/ruflo`。
+
+<details>
+<summary>控制台 mod 与目录</summary>
+
+| Mod | 作用 |
+| --- | --- |
+| `ruflo-console` | 在 Claude Code 旁边打开控制台 |
+| `ruflo-mods` | 在进程内路由提示并执行策略 |
+| `ruflo-swarm` | 增加一个显示集群的面板 |
+| `ruflo-ruos` | 增加 ruOS 状态段 |
+
+打开 `/ruflo market` 查看插件、mod 和技能。目录在安装、启用、停用或更新前都会先确认。
+
+</details>
+
+### 用 Claude 创建一个任务
+
+默认是**读取 + 询问**。可选级别是 `read`、`write`、`manage`、`full`，审批是 `ask` 或 `auto`。高于所选级别的动作会被拒绝。网络、花钱和破坏性动作即使在 `auto` 下也要确认。
+
+1. 在**设置 → Claude 控制**里选 **write + ask**。
+2. 让 Claude「创建一个加暗色模式开关的 mission，把 mission 和状态给我看」。
+3. 确认待批准的创建请求。在 **Missions** 看目标，在 **Overview** 看动作日志。这样就验证了 mission 真的建好了。
+4. 选 **Take back control**，再让 Claude 做一个控制台动作。在你恢复权限之前，控制台应该会拒绝。
+
+---
+
+## 手机连接器
+
+把 RuFlo 或 Orca 手机 App 通过局域网或 Tailscale 配到这台电脑。链路端到端加密，不需要桌面端、中继或账号。连接器是可选组件（`@claude-flow/phone-host`），只在运行 setup 时安装：
+
+```bash
+ruflo phone setup                 # 装到 ~/.ruflo/phone-host
+ruflo phone daemon start --full   # 去掉 --full 是只读手机
+ruflo phone pair --full           # 显示二维码，配对一台手机
+```
+
+- **默认只读。** 手机能看到共享工作区和状态，不改任何东西。
+- **加 `--full`**，可以打开终端，以及以你身份运行的 Claude、Codex 等智能体标签，还有 Claude 和 Codex 的聊天视图。
+- **配对码就是密码。** 用 `ruflo phone devices` 查看，用 `ruflo phone revoke <id>` 移除手机。
+
+---
+
+## 能力一览
 
 | 能力 | 描述 |
-|------------|-------------|
-| 🤖 **100+ 智能体** | 用于编码、测试、安全、文档、架构的专业智能体 |
-| 📡 **通信层** | 零信任联邦——跨机器/组织的智能体安全地发现、认证和交换工作 |
-| 🐝 **集群协调** | 分层、网状和自适应拓扑，带共识机制 |
-| 🧠 **自学习** | SONA 神经模式、推理库、轨迹学习 |
-| 💾 **向量记忆** | HNSW 索引的 AgentDB，搜索速度提升 150x-12,500x |
-| ⚡ **后台工作器** | 12 个自动触发的工作器（审计、优化、测试缺口等） |
-| 🧩 **插件市场** | 32 个原生 Claude Code 插件 + 21 个 npm 插件 |
-| 🔌 **多提供商** | Claude、GPT、Gemini、Cohere、Ollama，带智能路由 |
-| 🛡️ **安全** | AIDefence、输入验证、CVE 修复、路径遍历防护 |
-| 🌐 **智能体联邦** | 跨安装的智能体协作，零信任安全 |
-| 💬 **[Web UI 测试版](https://flo.ruv.io/)** | flo.ruv.io 上的多模型聊天，支持并行 MCP 工具调用和浏览器内 WASM 工具库 |
-| 🎯 **[RuFlo 研究](httpsgoal.ruv.io/)** | goal.ruv.io 上的 GOAP A* 规划器——自然语言目标 → 可执行智能体计划，[/agents](https://goal.ruv.io/agents) 上有实时智能体仪表板 |
+| --- | --- |
+| **100+ 智能体** | 用于编码、测试、安全、文档、架构的专业智能体 |
+| **通信层** | 零信任联邦——跨机器/组织的智能体安全地发现、认证和交换工作 |
+| **集群协调** | 分层、网状和自适应拓扑，带共识机制 |
+| **自学习** | SONA 神经模式、ReasoningBank、轨迹学习 |
+| **向量记忆** | HNSW 索引的 AgentDB。实测在 N=2 万时约快 1.9x，N=5 千时约快 3.2x–4.7x（recall@10 约 0.99）；小数据量下 ANN 的优势会消失甚至打平 |
+| **后台工作器** | 12 个自动触发的工作器（审计、优化、测试缺口等） |
+| **插件市场** | 48 个原生 Claude Code 插件 + 14 个仓库内 npm 插件 |
+| **多提供商** | Claude、GPT、Gemini、Cohere、Ollama，带智能路由 |
+| **安全** | AIDefence、输入验证、CVE 修复、路径遍历防护 |
+| **智能体联邦** | 跨安装的智能体协作，零信任安全 |
+| **MetaHarness** | 上线前审计智能体配置：就绪度打分（1-100）、扫描工具配置的安全问题、快照对比回归、按仓库匹配模板。`ruflo eject` 可把项目变成独立命名的工具箱 |
 
-<p align="center">
-  <a href="https://flo.ruv.io/">
-    <img src="https://raw.githubusercontent.com/ruvnet/ruflo/main/v3/docs/assets/ruVocal.png" alt="RuFlo Web UI 在 flo.ruv.io 执行并行 MCP 工具调用——ruflo__memory_store 和 ruflo__memory_search 在单个模型回合中同时触发，显示'步骤 1 — 2 个工具已完成'并行执行指示器，思考过程面板可见，Qwen 3.6 Max 为活动模型。多智能体 AI 聊天，支持模型上下文协议 (MCP) 工具调用、通过 AgentDB + HNSW 实现持久向量记忆、集群协调，以及包括 Claude Sonnet 4.6、Gemini 2.5 Pro 和通过 OpenRouter 的 OpenAI 在内的 6 个前沿模型。" width="100%" />
-  </a>
-</p>
+<details>
+<summary><strong>🔌 全部 48 个插件</strong>（另有 3 个外部插件）</summary>
 
-### Web UI（测试版）——可自托管，托管演示在 [flo.ruv.io](https://flo.ruv.io/)
+#### 核心与编排
 
-**RuFlo 的 Web UI 是一个内置模型上下文协议 (MCP) 工具调用的多模型 AI 聊天。** 与 Qwen、Claude、Gemini 或 OpenAI 交谈，同时 RuFlo 调用 CLI 使用的相同 MCP 工具——智能体编排、持久记忆、集群协调、代码审查、GitHub 操作——直接从聊天中完成。无需安装，无需 API 密钥即可试用。
+| 插件 | 作用 |
+| --- | --- |
+| **ruflo-core** | 基础——服务器、健康检查、插件发现 |
+| **ruflo-swarm** | 把多个智能体当作一个团队协调 |
+| **ruflo-autopilot** | 让智能体在循环里自主运行 |
+| **ruflo-loop-workers** | 按定时器调度后台任务 |
+| **ruflo-workflows** | 可复用的多步骤任务模板 |
+| **ruflo-federation** | 不同机器上的智能体安全协作 |
+| **ruflo-console** | Claude Code 里的驾驶舱，以及 `/ruflo` 命令 |
+| **ruflo-mods** | 进程内 Claude Code mod——路由、学习信号、策略检查 |
+| **ruflo-ai-team** | 租户隔离的团队，分工并交付证据 |
+| **ruflo-agntcy** | AGNTCY/Outshift 传输与按意图限定工具授权 |
+| **ruflo-bbs-federation** | AgentBBS 房间，让不同主机上的智能体协调 |
+| **ruflo-chatgpt-federation** | ChatGPT 联邦发布端，带独立签名密钥 |
+| **ruflo-x-gateway** | 签名的联邦消息、频道与工作认领 |
+| **ruflo-business-pods** | 业务域 pod 模板与试运行 tick 运行器 |
 
-| | 它是什么 | 为什么重要 |
-|---|------------|----------------|
-| 🧠 | **任何模型，本地或远程** | 开箱即用的 6 个精选前沿模型——Qwen 3.6 Max（默认）、Claude Sonnet 4.6、Claude Haiku 4.5、Gemini 2.5 Pro、Gemini 2.5 Flash、OpenAI——通过 OpenRouter。添加你自己的：任何 OpenAI 兼容端点（vLLM、Ollama、LM Studio、Together、Groq、自托管）。 |
-| 🦾 | **ruvLLM 自学习 AI** | 原生支持 [ruvLLM](https://github.com/ruvnet/RuVector/tree/main/examples/ruvLLM)（位于 `ruvnet/RuVector/examples/ruvLLM`）——RuFlo 的自我改进本地模型层。路由到 MicroLoRA 适配器，通过 SONA 从你的轨迹学习，并保持在你的机器上。可与云模型配对或完全离线运行。 |
-| 🛠️ | **~210 个工具，随时可调用** | 5 个服务器组（核心、智能、智能体、记忆、开发工具）加上一个完全在浏览器中运行的 18 工具库——支持离线。 |
-| 🔌 | **自带 MCP 服务器** | 点击聊天输入框中的 **MCP (n)** 药丸 → *添加服务器* 并粘贴任何 MCP 端点（HTTP、SSE 或 stdio）。你的工具会加入 RuFlo 的原生工具，在同一个并行执行流中运行。在 `localhost:3000` 上运行本地 MCP 服务器，它就能工作。 |
-| ⚡ | **工具并行运行** | 一个模型响应可以同时触发 4-6+ 个工具。UI 将它们显示为带有 *步骤 1 — 2 个工具已完成* 徽章的卡片，让你清楚看到运行了什么。 |
-| 💾 | **持久记忆** | 说*"记住我最喜欢的颜色是靛蓝色"*，几周后再问——RuFlo 会记起来。由 AgentDB + HNSW 向量搜索支持（比暴力搜索快 ≥150×）。 |
-| 📘 | **内置功能导览** | 点击侧边栏的问号图标——会打开一个"RuFlo 功能"模态框，包含完整工具列表、模型优势、架构和键盘快捷键。 |
-| 🏠 | **可自托管** | Web UI 以 Docker 形式发布（`ruflo/src/ruvocal/Dockerfile`），内嵌 Mongo。部署到你自己的 Cloud Run / Fly / Kubernetes / docker-compose。托管的 [flo.ruv.io](https://flo.ruv.io/) 演示是一个选项；运行你自己的完全受支持。 |
-| 🚀 | **零安装试用** | 打开托管 URL，选择模型，输入问题。这就是全部入门流程。 |
+#### 记忆与知识
 
-**试用托管演示：** [https://flo.ruv.io/](https://flo.ruv.io/) ——无需账号，无需 API 密钥。**运行你自己的：** 源码位于 [`ruflo/src/ruvocal/`](https://github.com/ruvnet/ruflo/tree/main/ruflo/src/ruvocal)，带有多阶段 Dockerfile（`INCLUDE_DB=true` 构建时包含 MongoDB）和用于 Google Cloud Run 的 `cloudbuild.yaml`。参见 [ADR-033](https://github.com/ruvnet/ruflo/blob/main/ruflo/docs/adr/ADR-033-RUVOCAL-WASM-MCP-INTEGRATION.md) 了解架构，参见 [issue #1689](https://github.com/ruvnet/ruflo/issues/1689) 了解路线图。
+| 插件 | 作用 |
+| --- | --- |
+| **ruflo-agentdb** | 用于智能体记忆的快速向量数据库 |
+| **ruflo-rag-memory** | 智能检索——混合搜索、图跳转、多样性排序 |
+| **ruflo-rvf** | 跨会话保存和恢复智能体记忆 |
+| **ruflo-ruvector** | `ruvector`——GPU 加速搜索、Graph RAG、103 个工具 |
+| **ruflo-knowledge-graph** | 构建和遍历实体关系图 |
 
-<p align="center">
-  <a href="https://goal.ruv.io/agents">
-    <img src="https://raw.githubusercontent.com/ruvnet/ruflo/main/v3/docs/assets/goal.png" alt="goal.ruv.io/agents — RuFlo 面向目标的行动规划 (GOAP) UI，用于自主 AI 智能体。可视化目标分解、状态空间中的 A* 搜索、多智能体任务分配和实时智能体遥测。" width="100%" />
-  </a>
-</p>
+#### 智能与学习
 
-### 目标规划器 UI——自主智能体在 [goal.ruv.io](https://goal.ruv.io/)
+| 插件 | 作用 |
+| --- | --- |
+| **ruflo-intelligence** | 智能体从过去的成功中学习，越用越强 |
+| **ruflo-graph-intelligence** | 次线性图推理——PageRank、增量更新、复杂度感知执行 |
+| **ruflo-daa** | 动态智能体行为与认知模式 |
+| **ruflo-ruvllm** | 运行本地 LLM（Ollama 等）并智能路由 |
+| **ruflo-goals** | 把大目标拆成计划并跟踪进度 |
+| **ruflo-deepseek-harness** | 面向 DeepSeek 工作流的智能体、命令和技能 |
 
-**将高层目标转化为可执行的智能体计划。** `goal.ruv.io` 是 RuFlo 托管的面向目标行动规划 (GOAP) 前端——用自然语言描述一个结果，观看 RuFlo 将其分解为前置条件、动作和状态空间中的 A* 路径，然后将工作分派给 [`/agents`](https://goal.ruv.io/agents) 上的实时智能体。
+#### 代码质量与测试
 
-| | 它是什么 | 为什么重要 |
-|---|------------|----------------|
-| 🎯 | **自然语言目标** | 输入*"完成身份验证重构，包含测试和 PR"*——RuFlo 提取成功标准、约束和隐含的前置条件。无需 JSON，无需 DSL。 |
-| 🧭 | **GOAP A* 规划器** | 经典游戏 AI 规划移植到软件工作：通过具有前置条件/效果的动作进行状态空间搜索，找到最短可行路径。状态变化时实时重新规划。 |
-| 🤖 | **实时智能体仪表板** | [goal.ruv.io/agents](https://goal.ruv.io/agents) 显示每个衍生的智能体——角色、当前步骤、记忆命名空间、token 预算、状态。点击检查轨迹、终止失控工作器或重新分配。 |
-| 🌳 | **可视化计划树** | 目标渲染为可折叠的动作树，进度、阻塞分支和回滚高亮显示。*精确*查看智能体选择路径的原因——没有不透明的思维链。 |
-| ♻️ | **自适应重新规划** | 当动作失败或新信息到达时，规划器从当前状态重新运行 A*，而不是重新开始。失败变成学习，而不是循环。 |
-| 🧠 | **共享记忆 + SONA** | 计划、轨迹和结果流入 AgentDB。未来计划通过 HNSW 检索过去的解决方案——规划器每次运行都变得更聪明。 |
-| 🔓 | **连接 MCP 工具** | 每个动作节点映射到一个工具调用（RuFlo 的 ~210 个 MCP 工具、你的自定义服务器或 shell）。规划器在依赖图允许的地方并行调度它们。 |
-| 🚀 | **零安装试用** | 打开 [goal.ruv.io](https://goal.ruv.io/)，描述一个目标，观看它运行。源码位于 [`v3/goal_ui/`](https://github.com/ruvnet/ruflo/tree/main/v3/goal_ui) —— Vite + Supabase，可自托管。 |
+| 插件 | 作用 |
+| --- | --- |
+| **ruflo-testgen** | 找出缺失的测试并自动生成 |
+| **ruflo-browser** | 用 Playwright 做浏览器测试 |
+| **ruflo-jujutsu** | 分析 git diff、给风险打分、建议审查者 |
+| **ruflo-rure** | 对你有权研究的本地 JS/Electron 应用做静态分析，带文件与行号证据 |
+| **ruflo-docs** | 自动生成和维护文档 |
 
-**试用：** [https://goal.ruv.io/](https://goal.ruv.io/) 用于目标 · [https://goal.ruv.io/agents](https://goal.ruv.io/agents) 用于实时智能体。**运行你自己的：** 克隆 `goal` 分支并 `cd v3/goal_ui && npm install && npm run dev`。
+#### 安全与合规
 
-### 智能体联邦——智能体的 Slack
+| 插件 | 作用 |
+| --- | --- |
+| **ruflo-security-audit** | 扫描漏洞和 CVE |
+| **ruflo-aidefence** | 拦截提示注入、检测 PII、安全扫描 |
+| **ruflo-protector** | 可选看守——对无人值守的智能体学习、通知或强制执行 |
 
-```
-你的智能体 --> [ 移除密钥 ] --> [ 签名消息 ] --> [ 加密通道 ]
-                 邮箱、社保号、       证明它来自        传输过程中
-                 密钥已剥离          你                 无人可读
-                                                                |
-                                                                v
-他们的智能体 <-- [ 阻止攻击 ] <-- [ 检查身份 ] <------+
-                 阻止提示注入        拒绝伪造
+#### 架构与方法论
 
-                          两侧都有审计追踪。
-                  信任随时间建立。不良行为 = 立即降级。
-```
+| 插件 | 作用 |
+| --- | --- |
+| **ruflo-adr** | 用活记录跟踪架构决策 |
+| **ruflo-ddd** | 脚手架领域驱动设计——上下文、聚合、事件 |
+| **ruflo-sparc** | 带质量门的 5 阶段开发方法论 |
+| **ruflo-metaharness** | 给你的智能体配置打分、扫描工具配置的安全风险、跟踪变化 |
+| **ruflo-arena** | 竞争式 ruliology——让智能体策略互相比赛，爬坡并共同进化 |
 
-Slack 为团队提供了频道。联邦为智能体提供了同样的东西——**跨信任边界的共享工作空间**，不同机器、组织或云区域上的智能体可以相互发现、证明身份并协作完成任务。
+#### DevOps 与可观测性
 
-区别在于：有些频道是受信任的，有些不是。[`@claude-flow/plugin-agent-federation`](https://github.com/ruvnet/ruflo/issues/1669) 自动处理这个问题。你的智能体加入联邦，通过 mTLS + ed25519 验证，开始交换工作——在任何内容离开你的节点之前 PII 已被剥离，每条消息都可审计。不受信任的智能体仍然可以以较低权限参与：他们看到发现信息，而不是你的记忆。随着他们证明可靠，信任会升级。如果他们行为不端，会立即被降级——无需人工干预。
+| 插件 | 作用 |
+| --- | --- |
+| **ruflo-migrations** | 安全管理数据库结构变更 |
+| **ruflo-observability** | 结构化日志、链路追踪和指标集中在一处 |
+| **ruflo-cost-tracker** | 跟踪 token 用量、设预算、成本告警 |
+| **ruflo-ruos** | 在自己的 ruOS 云桌面上跑集群智能体 |
 
-你不需要配置握手或管理证书。你 `federation init`、`federation join`，你的智能体就开始通信。协议处理身份，PII 管道处理数据安全，审计追踪处理合规。
+#### 可扩展性
+
+| 插件 | 作用 |
+| --- | --- |
+| **ruflo-agent** | 跑智能体——本地 WASM 沙箱（rvagent）+ Anthropic Claude 托管智能体（云），可选的受限动态工作流 |
+| **ruflo-plugin-creator** | 脚手架、验证并发布你自己的插件 |
+
+#### 领域专用
+
+| 插件 | 作用 |
+| --- | --- |
+| **ruflo-iot-cognitum** | IoT 设备管理——信任评分、异常检测、设备群 |
+| **ruflo-neural-trader** | `neural-trader`——AI 交易，4 个智能体、回测、112+ 工具 |
+| **ruflo-market-data** | 摄取行情数据、把 OHLCV 向量化、检测模式 |
+| **ruflo-music** | 通过 Cognitum Music 账号作曲和生成音乐 |
+
+</details>
+
+## Ruflo 怎么工作
+
+### 下一次运行能复用什么？
+
+有用的轨迹和任务反馈可以指导后续工作。结果取决于配置的记忆、学习组件和反馈质量。
+
+<sub>概念性的学习循环。本地向量检索和对比更新不需要 LLM；嵌入和配置好的学习模块仍然必需。</sub>
+
+### 两个团队怎么交换工作？
+
+Slack 给团队提供了频道。联邦给智能体同样的东西——**跨信任边界的共享工作空间**，不同机器、组织或云区域的智能体可以互相发现、证明身份并协作。
+
+区别在于：有些频道可信，有些不可信。`@claude-flow/plugin-agent-federation` 自动处理这件事。你的智能体加入联邦，通过 mTLS + ed25519 验证，然后开始交换工作——任何东西离开你的节点前 PII 已被剥离，每条消息都可审计。不受信任的智能体仍能以较低权限参与：它们看到发现信息，不是你的记忆。随着它们证明可靠，信任会升级。行为不端就立刻降级，不用人工介入。
+
+你不需要配置握手或管理证书。`federation init`、`federation join`，智能体就开始对话。协议管身份，PII 管道管数据安全，审计链管合规。
 
 <details>
 <summary><strong>联邦能力</strong></summary>
 
-| | 能力 | 工作原理 |
-|---|---|---|
-| 🔒 | **零信任联邦** | 远程智能体初始不受信任。通过 mTLS + ed25519 挑战-响应证明身份。无 API 密钥，无共享密钥。 |
-| 🛡️ | **PII 门控数据流** | 14 类型检测管道扫描每条出站消息。按信任级别策略：阻止、编辑、哈希或通过。自适应校准减少误报。 |
-| 📊 | **行为信任评分** | 公式（`0.4×成功率 + 0.2×正常运行时间 + 0.2×威胁 + 0.2×完整性`）持续评估对等方。升级需要历史记录；降级是即时的。 |
-| 📋 | **内置合规** | HIPAA、SOC2、GDPR 审计追踪作为合规模式。每个联邦事件产生可通过 HNSW 搜索的结构化记录。 |
-| 🤝 | **9 个 MCP 工具 + 10 个 CLI 命令** | 完整生命周期：`federation_init`、`federation_send`、`federation_trust`、`federation_audit` 等。 |
+| | 能力 | 怎么做到 |
+| --- | --- | --- |
+| 🔒 | **零信任联邦** | 远端智能体一开始不受信任。用 mTLS + ed25519 挑战-响应证明身份。无 API 密钥，无共享密钥 |
+| 🛡️ | **PII 门控数据流** | 14 类检测管道扫描每条出站消息。按信任级别 BLOCK、REDACT、HASH 或 PASS。自适应校准减少误报 |
+| 📊 | **行为信任评分** | 公式（0.4×成功率 + 0.2×在线率 + 0.2×威胁 + 0.2×完整性）持续评估对等方。升级要历史，降级是即时的 |
+| 📋 | **内置合规** | HIPAA、SOC2、GDPR 审计链作为合规模式。每个联邦事件都产生可通过 HNSW 搜索的结构化记录 |
+| 🤝 | **9 个 MCP 工具 + 10 个 CLI 命令** | 完整生命周期：`federation_init`、`federation_send`、`federation_trust`、`federation_audit` 等 |
 
 </details>
 
 <details>
-<summary><strong>示例：两个团队共享欺诈信号而不共享客户数据</strong></summary>
+<summary><strong>示例：两个团队共享欺诈信号，不共享客户数据</strong></summary>
 
 ```bash
 # 团队 A：初始化联邦并生成密钥对
@@ -270,38 +320,36 @@ npx claude-flow@latest federation init
 # 团队 A：加入团队 B 的联邦端点
 npx claude-flow@latest federation join wss://team-b.example.com:8443
 
-# 团队 A：发送任务——PII 在离开前自动剥离
+# 团队 A：发任务——离开前 PII 会自动剥离
 npx claude-flow@latest federation send --to team-b --type task-request \
-  --message "分析账户异常的交易模式"
+  --message "Analyze transaction patterns for account anomalies"
 
-# 团队 A：检查对等方信任级别和会话健康
+# 团队 A：查看对等方信任级别和会话健康
 npx claude-flow@latest federation status
 ```
 
 </details>
 
-参见 [issue #1669](https://github.com/ruvnet/ruflo/issues/1669) 了解完整架构、信任模型和实施路线图。
-
 ```bash
 # Claude Code 插件
 /plugin install ruflo-federation@ruflo
 
-# 或通过 CLI
+# 或者用 CLI
 npx claude-flow@latest plugins install @claude-flow/plugin-agent-federation
 ```
 
 <details>
-<summary><strong>Claude Code：有 Ruflo vs 没有 Ruflo</strong></summary>
+<summary><strong>Claude Code：有 Ruflo vs 没有</strong></summary>
 
 | 能力 | 仅 Claude Code | + Ruflo |
-|------------|-------------------|---------|
+| --- | --- | --- |
 | 智能体协作 | 孤立，无共享上下文 | 带共享记忆和共识的集群 |
 | 协调 | 手动编排 | 女王主导的层级（Raft、拜占庭、Gossip） |
 | 记忆 | 仅会话 | HNSW 向量记忆，亚毫秒检索 |
 | 学习 | 静态行为 | SONA 自学习，带模式匹配 |
 | 任务路由 | 你决定 | 智能路由（89% 准确率） |
 | 后台工作器 | 无 | 12 个自动触发的工作器 |
-| LLM 提供商 | 仅 Anthropic | 5 个提供商，带故障转移 |
+| LLM 提供商 | 仅 Anthropic | 5 家提供商，带故障转移 |
 | 安全 | 标准 | CVE 加固，带 AIDefence |
 
 </details>
@@ -326,7 +374,7 @@ npx claude-flow@latest plugins install @claude-flow/plugin-agent-federation
           |
           v
     记忆与学习
-    (AgentDB、HNSW、SONA、推理库)
+    (AgentDB、HNSW、SONA、ReasoningBank)
           |
           v
     LLM 提供商
@@ -335,36 +383,42 @@ npx claude-flow@latest plugins install @claude-flow/plugin-agent-federation
 
 </details>
 
----
+## 探索生态
+
+| 项目 | 它加了什么 | 怎么开始 |
+| --- | --- | --- |
+| [ruOS](https://ruos.cognitum.one) | 一台通过 MCP 连到 Claude 或 ChatGPT 的桌面 | 连到 `https://ruos.cognitum.one/mcp` |
+| [RuVector](https://github.com/ruvnet/ruvector) | 给智能体的本地向量搜索与持久上下文 | 运行 `npx ruvector` |
+| [Cognitum](https://cognitum.one) | 面向环境智能的边缘基础设施 | 了解 Cognitum One |
 
 ## 文档
 
-完整文档包括架构、配置、CLI 参考、API 使用、插件开发和高级主题：
+| 文档 | 什么时候看 |
+| --- | --- |
+| [状态](https://github.com/ruvnet/ruflo/blob/main/docs/STATUS.md) | 看现在什么能用——能力数量、测试基线、最近的修复、下一步 |
+| [用户指南](https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md) | 日常参考——每条命令、每个配置项、每个插件 |
+| [框架对比](https://github.com/ruvnet/ruflo/blob/main/docs/compare.md) | 在 Ruflo、Claude Code 内置智能体、CrewAI、LangGraph、AutoGen 之间选 |
+| [MetaHarness 指南](https://github.com/ruvnet/ruflo/blob/main/docs/metaharness-user-guide.md) | 给配置打分、扫描配置安全、检测两次运行之间的变化、把项目 eject 成独立工具箱 |
+| [基准](https://gist.github.com/ruvnet/298f8c668c8859b369f91734a0e9cbbe) | v3.8.0 SOTA 矩阵，对比 LangGraph / AutoGen / CrewAI |
+| [验证](https://github.com/ruvnet/ruflo/blob/main/verification/README.md) | 用 `ruflo verify` 证明你装的字节和签名见证一致 |
+| [Ruflo 详解](https://github.com/ruvnet/ruflo/blob/main/docs/ruflo-explained.md) | 14 章指南：从基本想法到第一个有用的任务，再到记忆、智能体团队、插件、成本和验证 |
 
-**[用户指南](https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md)** ——完整参考文档
+<details>
+<summary><strong>📖 背景——名字从哪来</strong></summary>
 
-| 部分 | 主题 |
-|---------|--------|
-| [快速开始](https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md#quick-start) | 安装、先决条件、安装配置 |
-| [核心功能](https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md#-core-features) | MCP 工具、智能体、记忆、神经学习 |
-| [智能与学习](https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md#-intelligence--learning) | 钩子、工作器、SONA、模型路由 |
-| [集群与协调](https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md#-swarm--coordination) | 拓扑、共识、蜂巢思维 |
-| [安全](https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md#%EF%B8%8F-security) | AIDefence、CVE 修复、验证 |
-| [生态系统](https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md#-ecosystem--integrations) | RuVector、agentic-flow、Flow Nexus |
-| [配置](https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md#%EF%B8%8F-configuration--reference) | 环境变量、配置架构 |
-| [插件市场](https://ruvnet.github.io/ruflo) | 浏览和安装插件 |
+> Claude Flow 现在叫 Ruflo——[`rUv`](https://ruv.io) 起的名字，他喜欢 Rust、心流状态，以及做那些感觉非做不可的东西。「Ru」是 rUv，「flo」是干到凌晨三点。底层由 [Cognitum.One](https://cognitum.one) 的智能体架构驱动，跑一个强化过的 Rust 引擎、嵌入、记忆和插件系统。
 
----
+</details>
 
 ## 支持
 
 | 资源 | 链接 |
-|----------|------|
+| --- | --- |
 | 文档 | [用户指南](https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md) |
-| 问题与错误 | [GitHub Issues](https://github.com/ruvnet/claude-flow/issues) |
+| 问题与缺陷 | [GitHub Issues](https://github.com/ruvnet/claude-flow/issues) |
 | 企业版 | [ruv.io](https://ruv.io) |
 | 社区 | [Agentics Foundation Discord](https://discord.com/invite/dfxmpwkG2D) |
-| 技术支持 | [Cognitum.one](https://cognitum.one)
+| 技术支持 | [Cognitum.one](https://cognitum.one) |
 
 ## 许可证
 
@@ -372,4 +426,4 @@ MIT - [RuvNet](https://github.com/ruvnet)
 
 ---
 
-> 汉化自 https://github.com/ruvnet/ruflo
+> 汉化自 [ruvnet/ruflo](https://github.com/ruvnet/ruflo)

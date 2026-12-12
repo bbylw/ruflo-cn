@@ -1,0 +1,25 @@
+{
+  "name": "ruflo-cn",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ruflo 中文站 — Ruflo 上游文档的中文翻译与介绍页",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "check": "vp check",
+    "lint": "vp lint",
+    "format": "vp fmt"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "vite-plus": "^1.10.0"
+  }
+}
