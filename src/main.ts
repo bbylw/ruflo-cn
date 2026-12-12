@@ -116,16 +116,35 @@ const observer = new IntersectionObserver(
 );
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
+// A jump or a deep link can skip past elements, so reveal those above the fold.
+function revealPassed() {
+  document.querySelectorAll<HTMLElement>('.reveal:not(.visible)').forEach((el) => {
+    if (el.getBoundingClientRect().bottom < 0) {
+      el.classList.add('visible');
+      const counter = el.querySelector<CounterEl>('[data-counter]');
+      if (counter && !counter.dataset.done) animateCounter(counter);
+      observer.unobserve(el);
+    }
+  });
+}
+window.addEventListener('hashchange', () => window.setTimeout(revealPassed, 80));
+window.setTimeout(revealPassed, 500);
+
 /* ============ Scroll progress bar + back to top ============ */
 const sp = document.getElementById('scroll-progress');
 const toTop = document.getElementById('to-top');
+const siteHeader = document.querySelector<HTMLElement>('header.fixed');
 
 function updateScroll() {
   const h = document.documentElement;
   const total = h.scrollHeight - h.clientHeight;
   const pct = total > 0 ? (h.scrollTop / total) * 100 : 0;
   if (sp) sp.style.width = pct + '%';
-  if (toTop) toTop.hidden = h.scrollTop < 640;
+  if (toTop) {
+    toTop.hidden = h.scrollTop < 640;
+    toTop.style.setProperty('--p', pct.toFixed(1));
+  }
+  if (siteHeader) siteHeader.classList.toggle('is-scrolled', h.scrollTop > 24);
 }
 
 let scrollTicking = false;
@@ -146,6 +165,37 @@ updateScroll();
 toTop?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 });
+
+/* ============ Active nav link ============ */
+const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-link')];
+const navSections = navLinks
+  .map((link) => {
+    const id = link.getAttribute('href')?.slice(1);
+    const target = id ? document.getElementById(id) : null;
+    return target ? { link, target } : null;
+  })
+  .filter((item): item is { link: HTMLAnchorElement; target: HTMLElement } => item !== null);
+
+if (navSections.length) {
+  const setActive = (active: HTMLElement) => {
+    navSections.forEach(({ link, target }) => {
+      const on = target === active;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActive(visible.target as HTMLElement);
+    },
+    { rootMargin: '-20% 0px -55% 0px', threshold: [0.05, 0.3, 0.6] },
+  );
+  navSections.forEach(({ target }) => navObserver.observe(target));
+}
 
 /* ============ Cursor halo ============ */
 const halo = document.getElementById('cursor-halo');

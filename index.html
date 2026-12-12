@@ -72,12 +72,12 @@
           <span class="text-accent">Ru</span>flo
         </a>
         <div class="hidden md:flex items-center gap-8 text-sm text-text-muted">
-          <a href="#features" class="hover:text-white transition-colors">功能</a>
-          <a href="#architecture" class="hover:text-white transition-colors">架构</a>
-          <a href="#console" class="hover:text-white transition-colors">控制台</a>
-          <a href="#plugins" class="hover:text-white transition-colors">插件</a>
-          <a href="#federation" class="hover:text-white transition-colors">联邦</a>
-          <a href="#start" class="hover:text-white transition-colors">开始</a>
+          <a href="#features" class="nav-link hover:text-white transition-colors">功能</a>
+          <a href="#architecture" class="nav-link hover:text-white transition-colors">架构</a>
+          <a href="#console" class="nav-link hover:text-white transition-colors">控制台</a>
+          <a href="#plugins" class="nav-link hover:text-white transition-colors">插件</a>
+          <a href="#federation" class="nav-link hover:text-white transition-colors">联邦</a>
+          <a href="#start" class="nav-link hover:text-white transition-colors">开始</a>
         </div>
         <div class="flex items-center gap-2">
           <a
@@ -125,7 +125,7 @@
       <!-- Constellation network -->
       <canvas id="constellation" class="constellation" aria-hidden="true"></canvas>
 
-      <div class="relative z-10 max-w-6xl mx-auto px-6 pt-20 text-center">
+      <div class="relative z-10 w-full min-w-0 max-w-6xl mx-auto px-6 pt-16 text-center">
         <div class="reveal">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full tag text-xs font-medium mb-8 shimmer-badge">
             <span class="w-1.5 h-1.5 rounded-full bg-accent spark"></span>
@@ -135,18 +135,18 @@
           </div>
         </div>
 
-        <h1 class="reveal delay-100 font-display font-bold text-5xl md:text-7xl lg:text-8xl tracking-tighter text-white mb-6 leading-[1.05]">
+        <h1 class="reveal delay-100 font-display font-bold text-[2rem] sm:text-5xl md:text-7xl lg:text-8xl tracking-tighter text-white mb-6 leading-[1.1] text-balance">
           让智能体<br />
           <span class="gradient-animated glow-text">不只是运行，而是协作</span>
         </h1>
 
-        <p class="reveal delay-200 text-lg md:text-xl text-text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
+        <p class="reveal delay-200 text-lg md:text-xl text-text-muted max-w-2xl mx-auto mb-10 leading-relaxed text-pretty">
           <span class="text-white font-semibold">智能体 = 模型 + 载体。</span>
           模型负责写，载体给它工具、记忆、循环、沙箱和控制。Ruflo 就是这层载体，
           在 Claude Code 与 Codex 之外加上 <span class="text-white font-semibold">100+</span> 专业智能体、集群协调和联邦通信。
         </p>
 
-        <div class="reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <div class="reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
           <a href="#start" class="btn-primary px-8 py-3.5 rounded-full font-medium text-white flex items-center gap-2">
             <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
             立即开始
@@ -155,6 +155,13 @@
             探索功能
             <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
           </a>
+        </div>
+
+        <div class="reveal delay-400 hero-proof mb-10">
+          <span><b>48</b> 原生插件</span>
+          <span><b>12</b> 后台工作器</span>
+          <span><b>89%</b> 路由准确率</span>
+          <span>MIT 开源</span>
         </div>
 
         <!-- Architecture mini-diagram -->
@@ -185,19 +192,19 @@
     <!-- Stats Strip -->
     <section class="stats-strip relative">
       <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-        <div class="reveal">
+        <div class="reveal stat-cell">
           <div class="font-display font-bold text-4xl md:text-5xl tracking-tighter stat-num" data-counter="100" data-suffix="+">0</div>
           <div class="text-text-muted text-xs uppercase tracking-widest mt-2">专业智能体</div>
         </div>
-        <div class="reveal delay-100">
+        <div class="reveal delay-100 stat-cell">
           <div class="font-display font-bold text-4xl md:text-5xl tracking-tighter stat-num" data-counter="48" data-suffix="">0</div>
           <div class="text-text-muted text-xs uppercase tracking-widest mt-2">原生插件</div>
         </div>
-        <div class="reveal delay-200">
+        <div class="reveal delay-200 stat-cell">
           <div class="font-display font-bold text-4xl md:text-5xl tracking-tighter stat-num" data-counter="89" data-suffix="%">0</div>
           <div class="text-text-muted text-xs uppercase tracking-widest mt-2">路由准确率</div>
         </div>
-        <div class="reveal delay-300">
+        <div class="reveal delay-300 stat-cell">
           <div class="font-display font-bold text-4xl md:text-5xl tracking-tighter stat-num" data-counter="12" data-suffix="">0</div>
           <div class="text-text-muted text-xs uppercase tracking-widest mt-2">后台工作器</div>
         </div>
@@ -235,7 +242,7 @@
     <section class="relative py-32 bg-bg">
       <div class="max-w-7xl mx-auto px-6">
         <div class="reveal mb-20">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">为什么选择 Ruflo</span>
+          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">01</span>为什么选择 Ruflo</span>
           <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
             一个命令，<br /><span class="text-text-muted">神经系统即刻就绪</span>
           </h2>
@@ -302,7 +309,7 @@
       <div class="absolute inset-0 bg-mesh opacity-50"></div>
       <div class="max-w-5xl mx-auto px-6 relative z-10">
         <div class="reveal text-center mb-20">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">架构概览</span>
+          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">02</span>架构概览</span>
           <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
             分层编排，<span class="text-text-muted">层层智能</span>
           </h2>
@@ -389,12 +396,13 @@
     <section id="features" class="relative py-32 bg-bg">
       <div class="max-w-7xl mx-auto px-6">
         <div class="reveal mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">核心能力</span>
+          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">03</span>核心能力</span>
           <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">你将获得什么</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-fr">
           <div class="spotlight-card rounded-3xl p-8 lg:col-span-2 lg:row-span-2 reveal delay-100 flex flex-col justify-between">
+            <div class="bento-glow" aria-hidden="true"></div>
             <div>
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full tag text-xs font-medium mb-6">
                 <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
@@ -474,7 +482,7 @@
       <div class="absolute inset-0 bg-mesh opacity-40"></div>
       <div class="max-w-7xl mx-auto px-6 relative z-10">
         <div class="reveal mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">Mission Control</span>
+          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">04</span>Mission Control</span>
           <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
             在 Claude Code 里<span class="text-text-muted">看着智能体干活</span>
           </h2>
@@ -486,27 +494,44 @@
 
         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="spotlight-card rounded-2xl p-6 reveal delay-100">
+            <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
+              <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" /></svg>
+            </div>
             <h3 class="font-display font-semibold text-white mb-2">监控工作</h3>
             <p class="text-text-muted text-sm leading-relaxed">跟踪工作流、智能体、模型、token 用量和成本。</p>
           </div>
           <div class="spotlight-card rounded-2xl p-6 reveal delay-200">
+            <div class="w-9 h-9 rounded-lg bg-cyan-glow/10 flex items-center justify-center mb-4">
+              <svg class="w-4 h-4 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" /></svg>
+            </div>
             <h3 class="font-display font-semibold text-white mb-2">检查运行</h3>
             <p class="text-text-muted text-sm leading-relaxed">搜索日志与结果、分流失败、重放一次运行、对比不同结果。</p>
           </div>
           <div class="spotlight-card rounded-2xl p-6 reveal delay-300">
+            <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
+              <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>
+            </div>
             <h3 class="font-display font-semibold text-white mb-2">定制控制台</h3>
             <p class="text-text-muted text-sm leading-relaxed">预览 Orbital、在六套配色间切换、保存主题或导入主题 JSON。</p>
           </div>
           <div class="spotlight-card rounded-2xl p-6 reveal delay-400">
+            <div class="w-9 h-9 rounded-lg bg-cyan-glow/10 flex items-center justify-center mb-4">
+              <svg class="w-4 h-4 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+            </div>
             <h3 class="font-display font-semibold text-white mb-2">控制 Claude 的权限</h3>
             <p class="text-text-muted text-sm leading-relaxed">在设置里选 <code class="text-accent">read</code>、<code class="text-accent">write</code>、<code class="text-accent">manage</code>、<code class="text-accent">full</code>，审批用 <code class="text-accent">ask</code> 或 <code class="text-accent">auto</code>，每一步都在实时日志里。</p>
           </div>
         </div>
 
-        <div class="reveal delay-200 mt-8 grid md:grid-cols-2 gap-6">
-          <div class="code-block rounded-2xl p-6 text-sm overflow-x-auto">
-            <div class="text-text-dim text-xs mb-3">在 Claude Code 中安装控制台</div>
-            <pre class="text-text-muted leading-relaxed">/plugin marketplace add ruvnet/ruflo
+        <div class="reveal delay-200 mt-8 grid md:grid-cols-2 gap-6 items-start">
+          <div class="code-block rounded-2xl text-sm overflow-hidden">
+            <div class="code-head">
+              <span class="dot bg-red-500/60"></span>
+              <span class="dot bg-yellow-500/60"></span>
+              <span class="dot bg-green-500/60"></span>
+              <span class="ml-2">在 Claude Code 中安装控制台</span>
+            </div>
+            <pre class="p-6 text-text-muted leading-relaxed overflow-x-auto">/plugin marketplace add ruvnet/ruflo
 /plugin install ruflo-console@ruflo
 /plugin install ruflo-mods@ruflo
 /reload-plugins</pre>
@@ -531,7 +556,7 @@ ruflo phone pair --full</pre>
     <section id="plugins" class="relative py-32 bg-bg">
       <div class="max-w-7xl mx-auto px-6 relative z-10">
         <div class="reveal mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">插件生态</span>
+          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">05</span>插件生态</span>
           <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
             48 个原生插件，<span class="text-text-muted">无限扩展</span>
           </h2>
@@ -640,7 +665,7 @@ ruflo phone pair --full</pre>
     <section id="federation" class="relative py-32 bg-bg">
       <div class="max-w-7xl mx-auto px-6">
         <div class="reveal mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">智能体联邦</span>
+          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">06</span>智能体联邦</span>
           <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">智能体的 Slack</h2>
           <p class="text-text-muted mt-4 max-w-2xl text-lg leading-relaxed">
             跨信任边界的共享工作空间——不同机器、组织或云区域上的智能体相互发现、证明身份并协作完成任务。
@@ -696,7 +721,7 @@ ruflo phone pair --full</pre>
       <div class="absolute inset-0 bg-mesh opacity-30"></div>
       <div class="max-w-4xl mx-auto px-6 relative z-10">
         <div class="reveal text-center mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">对比</span>
+          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">07</span>对比</span>
           <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
             有 Ruflo <span class="text-text-muted">vs</span> 没有
           </h2>
@@ -763,7 +788,7 @@ ruflo phone pair --full</pre>
     <section id="start" class="relative py-32 bg-bg">
       <div class="max-w-5xl mx-auto px-6">
         <div class="reveal text-center mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">快速开始</span>
+          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">08</span>快速开始</span>
           <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
             一个命令，<span class="text-text-muted">即刻启动</span>
           </h2>
@@ -779,6 +804,7 @@ ruflo phone pair --full</pre>
                 <svg aria-hidden="true" class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
               </div>
               <h3 class="font-display font-semibold text-xl text-white">CLI 初始化</h3>
+              <span class="step-num ml-auto">01</span>
             </div>
             <div class="code-block rounded-xl p-5 text-sm overflow-x-auto">
               <pre class="text-text-muted"><span class="text-accent"># 交互式向导（所有平台通用）</span>
@@ -798,6 +824,7 @@ npm install -g ruflo@latest</pre>
                 <svg aria-hidden="true" class="w-5 h-5 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
               </div>
               <h3 class="font-display font-semibold text-xl text-white">Claude Code 插件</h3>
+              <span class="step-num ml-auto">02</span>
             </div>
             <div class="code-block rounded-xl p-5 text-sm overflow-x-auto">
               <pre class="text-text-muted"><span class="text-accent"># 添加市场</span>
@@ -817,6 +844,7 @@ npm install -g ruflo@latest</pre>
                 <svg aria-hidden="true" class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" /></svg>
               </div>
               <h3 class="font-display font-semibold text-xl text-white">MCP 服务器</h3>
+              <span class="step-num ml-auto">03</span>
             </div>
             <div class="code-block rounded-xl p-5 text-sm overflow-x-auto">
               <pre class="text-text-muted"><span class="text-accent"># 在 Claude Code 中添加 Ruflo 作为 MCP 服务器</span>
@@ -831,21 +859,30 @@ claude mcp add claude-flow -- npx ruflo@latest mcp start</pre>
     <section class="relative py-32 bg-bg noise">
       <div class="max-w-7xl mx-auto px-6 relative z-10">
         <div class="reveal mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase">生态</span>
+          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">09</span>生态</span>
           <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
             不只是 Ruflo
           </h2>
         </div>
         <div class="grid md:grid-cols-3 gap-6">
           <div class="spotlight-card rounded-2xl p-6 reveal delay-100">
+            <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
+              <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            </div>
             <h3 class="font-display font-semibold text-white mb-2">ruOS</h3>
             <p class="text-text-muted text-sm leading-relaxed">一台会自己干活的桌面，通过 MCP 连到 Claude 或 ChatGPT。连到 <code class="text-accent">https://ruos.cognitum.one/mcp</code> 即可。</p>
           </div>
           <div class="spotlight-card rounded-2xl p-6 reveal delay-200">
+            <div class="w-9 h-9 rounded-lg bg-cyan-glow/10 flex items-center justify-center mb-4">
+              <svg class="w-4 h-4 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
+            </div>
             <h3 class="font-display font-semibold text-white mb-2">RuVector</h3>
             <p class="text-text-muted text-sm leading-relaxed">给智能体的本地向量搜索与持久上下文。运行 <code class="text-accent">npx ruvector</code> 开始。</p>
           </div>
           <div class="spotlight-card rounded-2xl p-6 reveal delay-300">
+            <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
+              <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </div>
             <h3 class="font-display font-semibold text-white mb-2">Cognitum One</h3>
             <p class="text-text-muted text-sm leading-relaxed">面向环境智能的边缘基础设施，也是 Ruflo 底层引擎所在。</p>
           </div>
