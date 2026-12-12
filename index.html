@@ -10,8 +10,8 @@
     />
     <link rel="canonical" href="https://ruflo.ndjp.net/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#08080c" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#f4f0e6" />
+    <meta name="color-scheme" content="light" />
     <meta name="robots" content="index, follow" />
 
     <!-- Social preview -->
@@ -53,43 +53,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@600;900&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body class="antialiased" id="top">
     <a class="skip-link" href="#main">跳到主要内容</a>
-
-    <!-- Scroll progress + cursor halo -->
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-    <div class="cursor-halo" id="cursor-halo" style="opacity: 0" aria-hidden="true"></div>
 
     <!-- Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-xl bg-bg/80">
-      <nav class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="主导航">
-        <a href="#top" class="font-display font-bold text-xl tracking-tight text-white">
-          <span class="text-accent">Ru</span>flo
+    <header class="fixed top-0 left-0 right-0 z-50">
+      <nav class="max-w-7xl mx-auto px-5 sm:px-6 flex items-center justify-between" aria-label="主导航">
+        <a href="#top" class="flex items-center gap-2.5 text-ink">
+          <span class="logo-mark" aria-hidden="true">R</span>
+          <span class="font-bold text-lg tracking-tight">Ruflo<span class="text-accent">.</span></span>
+          <span class="hidden sm:inline font-mono text-[0.65rem] tracking-widest text-muted mt-1">中文站</span>
         </a>
-        <div class="hidden md:flex items-center gap-8 text-sm text-text-muted">
-          <a href="#features" class="nav-link hover:text-white transition-colors">功能</a>
-          <a href="#architecture" class="nav-link hover:text-white transition-colors">架构</a>
-          <a href="#console" class="nav-link hover:text-white transition-colors">控制台</a>
-          <a href="#plugins" class="nav-link hover:text-white transition-colors">插件</a>
-          <a href="#federation" class="nav-link hover:text-white transition-colors">联邦</a>
-          <a href="#start" class="nav-link hover:text-white transition-colors">开始</a>
+        <div class="hidden md:flex items-center gap-7">
+          <a href="#features" class="nav-link">功能</a>
+          <a href="#architecture" class="nav-link">架构</a>
+          <a href="#console" class="nav-link">控制台</a>
+          <a href="#plugins" class="nav-link">插件</a>
+          <a href="#federation" class="nav-link">联邦</a>
+          <a href="#start" class="nav-link">开始</a>
         </div>
-        <div class="flex items-center gap-2">
-          <a
-            href="#start"
-            class="btn-primary hidden sm:inline-block px-5 py-2 rounded-full text-sm font-medium text-white"
-          >
-            快速开始
-          </a>
+        <div class="flex items-center gap-3">
+          <a href="#start" class="btn-cta hidden sm:inline-flex">快速开始 →</a>
           <button
             type="button"
             id="nav-toggle"
-            class="nav-toggle inline-flex md:hidden"
+            class="nav-toggle"
             aria-expanded="false"
             aria-controls="mobile-menu"
             aria-label="打开菜单"
@@ -100,8 +94,7 @@
           </button>
         </div>
       </nav>
-
-      <div id="mobile-menu" class="mobile-menu grid md:hidden" hidden>
+      <div id="mobile-menu" class="mobile-menu md:hidden" hidden>
         <a href="#features">功能</a>
         <a href="#architecture">架构</a>
         <a href="#console">控制台</a>
@@ -112,106 +105,78 @@
     </header>
 
     <main id="main">
-
-    <!-- Hero Section -->
-    <section class="relative min-h-[100dvh] flex items-center justify-center overflow-hidden noise grid-bg">
-      <div class="absolute inset-0 bg-mesh"></div>
-      <!-- Floating orbs -->
-      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-[120px] animate-float"></div>
-      <div
-        class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-glow/8 rounded-full blur-[100px] animate-float"
-        style="animation-delay: 2s"
-      ></div>
-      <!-- Constellation network -->
-      <canvas id="constellation" class="constellation" aria-hidden="true"></canvas>
-
-      <div class="relative z-10 w-full min-w-0 max-w-6xl mx-auto px-6 pt-16 text-center">
-        <div class="reveal">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full tag text-xs font-medium mb-8 shimmer-badge">
-            <span class="w-1.5 h-1.5 rounded-full bg-accent spark"></span>
-            Claude Code 与 Codex 的智能体元框架
-            <span class="text-text-dim">·</span>
-            <span class="text-cyan-glow">v3</span>
+      <!-- Hero -->
+      <section class="relative pt-32 sm:pt-40 pb-20 sm:pb-24">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="reveal mb-8 flex flex-wrap items-center gap-3">
+            <span class="tag"><span class="w-2 h-2 bg-accent inline-block"></span>Claude Code 与 Codex 的智能体元框架</span>
+            <span class="font-mono text-xs text-muted tracking-widest">v3 · MIT 开源</span>
           </div>
-        </div>
 
-        <h1 class="reveal delay-100 font-display font-bold text-[2rem] sm:text-5xl md:text-7xl lg:text-8xl tracking-tighter text-white mb-6 leading-[1.1] text-balance">
-          让智能体<br />
-          <span class="gradient-animated glow-text">不只是运行，而是协作</span>
-        </h1>
+          <h1 class="reveal delay-100 hero-title text-[2.05rem] leading-[1.2] sm:text-6xl lg:text-7xl max-w-4xl">
+            让智能体<br />
+            不只是运行，而是<span class="underline-accent">协作</span>
+          </h1>
 
-        <p class="reveal delay-200 text-lg md:text-xl text-text-muted max-w-2xl mx-auto mb-10 leading-relaxed text-pretty">
-          <span class="text-white font-semibold">智能体 = 模型 + 载体。</span>
-          模型负责写，载体给它工具、记忆、循环、沙箱和控制。Ruflo 就是这层载体，
-          在 Claude Code 与 Codex 之外加上 <span class="text-white font-semibold">100+</span> 专业智能体、集群协调和联邦通信。
-        </p>
-
-        <div class="reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-          <a href="#start" class="btn-primary px-8 py-3.5 rounded-full font-medium text-white flex items-center gap-2">
-            <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-            立即开始
-          </a>
-          <a href="#features" class="btn-secondary px-8 py-3.5 rounded-full font-medium text-text flex items-center gap-2">
-            探索功能
-            <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-          </a>
-        </div>
-
-        <div class="reveal delay-400 hero-proof mb-10">
-          <span><b>48</b> 原生插件</span>
-          <span><b>12</b> 后台工作器</span>
-          <span><b>89%</b> 路由准确率</span>
-          <span>MIT 开源</span>
-        </div>
-
-        <!-- Architecture mini-diagram -->
-        <div class="reveal delay-400 max-w-3xl mx-auto">
-          <div class="code-block rounded-2xl p-6 text-left text-sm overflow-x-auto">
-            <div class="flex items-center gap-2 mb-4 text-text-dim">
-              <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500/60"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500/60"></div>
-              <span class="ml-2 text-xs">npx ruflo@latest init</span>
+          <div class="mt-10 grid lg:grid-cols-12 gap-10 items-end">
+            <p class="reveal delay-200 lg:col-span-6 text-lg leading-relaxed text-ink-soft max-w-xl">
+              <strong class="text-ink">智能体 = 模型 + 载体。</strong>
+              模型负责写，载体给它工具、记忆、循环、沙箱和控制。Ruflo 就是这层载体，在 Claude Code 与 Codex 之外加上
+              <strong class="text-ink">100+</strong> 专业智能体、集群协调和联邦通信。
+            </p>
+            <div class="reveal delay-300 lg:col-span-6 flex flex-wrap gap-4 lg:justify-end">
+              <a href="#start" class="btn-primary px-7 py-3.5 text-base">立即开始
+                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              </a>
+              <a href="#features" class="btn-secondary px-7 py-3.5 text-base">探索功能
+                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" /></svg>
+              </a>
             </div>
-            <pre class="text-text-muted leading-relaxed"><span class="text-cyan-glow">用户</span> --> Ruflo (CLI/MCP) --> <span class="text-accent">路由器</span> --> <span class="text-accent">集群</span> --> <span class="text-accent">智能体</span> --> <span class="text-accent">记忆</span> --> LLM 提供商
-                          ^                           |
-                          +---- <span class="text-cyan-glow">学习循环</span> &lt;-------------+</pre>
+          </div>
+
+          <div class="reveal delay-300 mt-12 hero-proof">
+            <span><b>48</b>原生插件</span>
+            <span><b>12</b>后台工作器</span>
+            <span><b>89%</b>路由准确率</span>
+            <span><b>100+</b>专业智能体</span>
+          </div>
+
+          <div class="reveal delay-400 mt-8 code-block overflow-x-auto">
+            <div class="code-head">
+              <span class="dot" style="background: #e4572e"></span>
+              <span class="dot" style="background: #d9e021"></span>
+              <span class="dot" style="background: #7ba05b"></span>
+              <span class="ml-2">npx ruflo@latest init</span>
+            </div>
+            <pre class="p-5 sm:p-6 text-sm leading-relaxed whitespace-pre"><span class="tkw">用户</span> → Ruflo (CLI/MCP) → <span class="tk">路由器</span> → <span class="tk">集群</span> → <span class="tk">智能体</span> → <span class="tk">记忆</span> → LLM 提供商
+                  ↑                             │
+                  └──── <span class="tkl">学习循环</span> &lt;──────────────┘</pre>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Scroll indicator -->
-      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-text-dim">
-        <span class="text-xs tracking-widest uppercase">向下滚动</span>
-        <div class="w-5 h-8 rounded-full border border-white/20 flex justify-center pt-2">
-          <div class="w-1 h-2 bg-white/40 rounded-full animate-bounce"></div>
+      <!-- Stats + marquee -->
+      <section class="stats-strip">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-y-10 text-center">
+          <div class="reveal stat-cell">
+            <div class="stat-num text-5xl md:text-6xl" data-counter-wrap><span data-counter="100" data-suffix="+">0</span></div>
+            <div class="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-[#a39b84] mt-3">专业智能体</div>
+          </div>
+          <div class="reveal delay-100 stat-cell">
+            <div class="stat-num text-5xl md:text-6xl"><span data-counter="48" data-suffix="">0</span></div>
+            <div class="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-[#a39b84] mt-3">原生插件</div>
+          </div>
+          <div class="reveal delay-200 stat-cell">
+            <div class="stat-num text-5xl md:text-6xl"><span data-counter="89" data-suffix="%">0</span></div>
+            <div class="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-[#a39b84] mt-3">路由准确率</div>
+          </div>
+          <div class="reveal delay-300 stat-cell">
+            <div class="stat-num text-5xl md:text-6xl"><span data-counter="12" data-suffix="">0</span></div>
+            <div class="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-[#a39b84] mt-3">后台工作器</div>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Stats Strip -->
-    <section class="stats-strip relative">
-      <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-        <div class="reveal stat-cell">
-          <div class="font-display font-bold text-4xl md:text-5xl tracking-tighter stat-num" data-counter="100" data-suffix="+">0</div>
-          <div class="text-text-muted text-xs uppercase tracking-widest mt-2">专业智能体</div>
-        </div>
-        <div class="reveal delay-100 stat-cell">
-          <div class="font-display font-bold text-4xl md:text-5xl tracking-tighter stat-num" data-counter="48" data-suffix="">0</div>
-          <div class="text-text-muted text-xs uppercase tracking-widest mt-2">原生插件</div>
-        </div>
-        <div class="reveal delay-200 stat-cell">
-          <div class="font-display font-bold text-4xl md:text-5xl tracking-tighter stat-num" data-counter="89" data-suffix="%">0</div>
-          <div class="text-text-muted text-xs uppercase tracking-widest mt-2">路由准确率</div>
-        </div>
-        <div class="reveal delay-300 stat-cell">
-          <div class="font-display font-bold text-4xl md:text-5xl tracking-tighter stat-num" data-counter="12" data-suffix="">0</div>
-          <div class="text-text-muted text-xs uppercase tracking-widest mt-2">后台工作器</div>
-        </div>
-      </div>
-
-      <!-- Provider marquee -->
-      <div class="border-t border-white/5 py-6 marquee">
+      </section>
+      <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
           <span class="marquee-item"><span class="marquee-dot"></span>Anthropic Claude</span>
           <span class="marquee-item"><span class="marquee-dot"></span>OpenAI Codex</span>
@@ -222,726 +187,683 @@
           <span class="marquee-item"><span class="marquee-dot"></span>AgentDB · HNSW</span>
           <span class="marquee-item"><span class="marquee-dot"></span>SONA 神经模式</span>
           <span class="marquee-item"><span class="marquee-dot"></span>联邦 mTLS</span>
-          <!-- duplicate for seamless loop -->
-          <span class="marquee-group" aria-hidden="true">
-          <span class="marquee-item"><span class="marquee-dot"></span>Anthropic Claude</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>OpenAI Codex</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Google Gemini</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Cohere</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Ollama</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>MCP 协议</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>AgentDB · HNSW</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>SONA 神经模式</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>联邦 mTLS</span>
+          <span class="marquee-group">
+            <span class="marquee-item"><span class="marquee-dot"></span>Anthropic Claude</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>OpenAI Codex</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Google Gemini</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Cohere</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Ollama</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>MCP 协议</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>AgentDB · HNSW</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>SONA 神经模式</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>联邦 mTLS</span>
           </span>
         </div>
       </div>
-    </section>
 
-    <!-- Why Ruflo -->
-    <section class="relative py-32 bg-bg">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="reveal mb-20">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">01</span>为什么选择 Ruflo</span>
-          <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
-            一个命令，<br /><span class="text-text-muted">神经系统即刻就绪</span>
-          </h2>
-          <p class="text-text-muted mt-4 max-w-2xl text-lg leading-relaxed">
-            <code class="text-accent">init</code> 把 Ruflo 的智能体、钩子、记忆和 MCP 服务器写进项目。下一次启动 Claude Code 就会用上，
-            Codex 及其他 MCP 客户端指向 <code class="text-accent">npx -y ruflo@latest mcp start</code> 即可。
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="spotlight-container">
-          <div class="spotlight-card rounded-2xl p-8 reveal delay-100">
-            <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
-              <svg aria-hidden="true" class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-xl text-white mb-3">集群协调</h3>
-            <p class="text-text-muted leading-relaxed">分层、网状和自适应拓扑，带共识机制。智能体自组织成集群，通过女王主导的层级实现 Raft、拜占庭和 Gossip 协调。</p>
-          </div>
-
-          <div class="spotlight-card rounded-2xl p-8 reveal delay-200">
-            <div class="w-12 h-12 rounded-xl bg-cyan-glow/10 flex items-center justify-center mb-6">
-              <svg aria-hidden="true" class="w-6 h-6 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-xl text-white mb-3">自学习记忆</h3>
-            <p class="text-text-muted leading-relaxed">SONA 神经模式、ReasoningBank、轨迹学习。有用的轨迹和反馈可供下一轮复用，AgentDB + HNSW 让检索保持亚毫秒级。</p>
-          </div>
-
-          <div class="spotlight-card rounded-2xl p-8 reveal delay-300">
-            <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
-              <svg aria-hidden="true" class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-xl text-white mb-3">企业级安全</h3>
-            <p class="text-text-muted leading-relaxed">AIDefence 阻止提示注入、检测 PII、安全扫描。CVE 加固、路径遍历防护、输入验证，可选的 ruflo-protector 看守无人值守的智能体。</p>
-          </div>
-
-          <div class="spotlight-card rounded-2xl p-8 reveal delay-100">
-            <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
-              <svg aria-hidden="true" class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-xl text-white mb-3">智能路由</h3>
-            <p class="text-text-muted leading-relaxed">89% 准确率的任务路由。支持 Claude、GPT、Gemini、Cohere、Ollama 等 5 家提供商，带智能故障转移。</p>
-          </div>
-
-          <div class="spotlight-card rounded-2xl p-8 reveal delay-200">
-            <div class="w-12 h-12 rounded-xl bg-cyan-glow/10 flex items-center justify-center mb-6">
-              <svg aria-hidden="true" class="w-6 h-6 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-xl text-white mb-3">插件生态</h3>
-            <p class="text-text-muted leading-relaxed">48 个原生 Claude Code 插件 + 14 个仓库内 npm 插件。涵盖核心编排、记忆、智能、安全、DevOps 等领域。</p>
-          </div>
-
-          <div class="spotlight-card rounded-2xl p-8 reveal delay-300">
-            <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
-              <svg aria-hidden="true" class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-xl text-white mb-3">智能体联邦</h3>
-            <p class="text-text-muted leading-relaxed">跨机器/组织的智能体安全地发现、认证和交换工作。零信任架构，mTLS + ed25519 验证，PII 自动脱敏。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture -->
-    <section id="architecture" class="relative py-32 bg-bg noise">
-      <div class="absolute inset-0 bg-mesh opacity-50"></div>
-      <div class="max-w-5xl mx-auto px-6 relative z-10">
-        <div class="reveal text-center mb-20">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">02</span>架构概览</span>
-          <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
-            分层编排，<span class="text-text-muted">层层智能</span>
-          </h2>
-          <p class="text-text-muted mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
-            模型负责写，载体给它工具、记忆、循环、沙箱和控制。Ruflo 是 Claude Code 与 Codex 之外的执行层。
-          </p>
-        </div>
-
-        <div class="reveal space-y-4">
-          <div class="spotlight-card rounded-xl p-6 flex items-center gap-6">
-            <div class="hidden sm:flex w-14 h-14 rounded-xl bg-white/5 items-center justify-center shrink-0">
-              <svg aria-hidden="true" class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-            </div>
-            <div>
-              <h3 class="font-display font-semibold text-lg text-white">用户层</h3>
-              <p class="text-text-muted text-sm mt-1">Claude Code / Codex / CLI —— 自然语言交互入口</p>
-            </div>
-          </div>
-
-          <div class="flex justify-center"><div class="arch-line h-6"></div></div>
-
-          <div class="spotlight-card rounded-xl p-6 flex items-center gap-6">
-            <div class="hidden sm:flex w-14 h-14 rounded-xl bg-accent/10 items-center justify-center shrink-0">
-              <svg aria-hidden="true" class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
-            </div>
-            <div>
-              <h3 class="font-display font-semibold text-lg text-white">编排层</h3>
-              <p class="text-text-muted text-sm mt-1">MCP 服务器、路由器、27 个钩子 —— 智能任务分发</p>
-            </div>
-          </div>
-
-          <div class="flex justify-center"><div class="arch-line h-6"></div></div>
-
-          <div class="spotlight-card rounded-xl p-6 flex items-center gap-6">
-            <div class="hidden sm:flex w-14 h-14 rounded-xl bg-accent/10 items-center justify-center shrink-0">
-              <svg aria-hidden="true" class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" /></svg>
-            </div>
-            <div>
-              <h3 class="font-display font-semibold text-lg text-white">集群协调</h3>
-              <p class="text-text-muted text-sm mt-1">女王、拓扑、共识 —— 分层、网状和自适应拓扑</p>
-            </div>
-          </div>
-
-          <div class="flex justify-center"><div class="arch-line h-6"></div></div>
-
-          <div class="spotlight-card rounded-xl p-6 flex items-center gap-6">
-            <div class="hidden sm:flex w-14 h-14 rounded-xl bg-cyan-glow/10 items-center justify-center shrink-0">
-              <svg aria-hidden="true" class="w-7 h-7 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-            </div>
-            <div>
-              <h3 class="font-display font-semibold text-lg text-white">100+ 专业智能体</h3>
-              <p class="text-text-muted text-sm mt-1">编码器、测试器、审查员、架构师、安全专家...</p>
-            </div>
-          </div>
-
-          <div class="flex justify-center"><div class="arch-line h-6"></div></div>
-
-          <div class="spotlight-card rounded-xl p-6 flex items-center gap-6">
-            <div class="hidden sm:flex w-14 h-14 rounded-xl bg-cyan-glow/10 items-center justify-center shrink-0">
-              <svg aria-hidden="true" class="w-7 h-7 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-            </div>
-            <div>
-              <h3 class="font-display font-semibold text-lg text-white">记忆与学习</h3>
-              <p class="text-text-muted text-sm mt-1">AgentDB、HNSW、SONA、ReasoningBank —— 每次运行都更聪明</p>
-            </div>
-          </div>
-
-          <div class="flex justify-center"><div class="arch-line h-6"></div></div>
-
-          <div class="spotlight-card rounded-xl p-6 flex items-center gap-6">
-            <div class="hidden sm:flex w-14 h-14 rounded-xl bg-white/5 items-center justify-center shrink-0">
-              <svg aria-hidden="true" class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" /></svg>
-            </div>
-            <div>
-              <h3 class="font-display font-semibold text-lg text-white">LLM 提供商</h3>
-              <p class="text-text-muted text-sm mt-1">Claude、GPT、Gemini、Cohere、Ollama —— 多模型统一接入</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Features Grid (Bento) -->
-    <section id="features" class="relative py-32 bg-bg">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="reveal mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">03</span>核心能力</span>
-          <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">你将获得什么</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-fr">
-          <div class="spotlight-card rounded-3xl p-8 lg:col-span-2 lg:row-span-2 reveal delay-100 flex flex-col justify-between">
-            <div class="bento-glow" aria-hidden="true"></div>
-            <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full tag text-xs font-medium mb-6">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-                100+ 智能体
-              </div>
-              <h3 class="font-display font-bold text-3xl text-white mb-4 tracking-tight">专业智能体军团</h3>
-              <p class="text-text-muted leading-relaxed max-w-md">
-                用于编码、测试、安全、文档、架构的专业智能体，开箱即用。每个智能体都经过专门训练，拥有独立的记忆空间和行为模式。
-              </p>
-            </div>
-            <div class="mt-8 flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-text-muted">编码器</span>
-              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-text-muted">测试器</span>
-              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-text-muted">审查员</span>
-              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-text-muted">架构师</span>
-              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-text-muted">安全专家</span>
-            </div>
-          </div>
-
-          <div class="spotlight-card rounded-3xl p-6 reveal delay-200">
-            <div class="w-10 h-10 rounded-xl bg-cyan-glow/10 flex items-center justify-center mb-4">
-              <svg aria-hidden="true" class="w-5 h-5 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
-            </div>
-            <h4 class="font-display font-semibold text-white mb-2">向量记忆</h4>
-            <p class="text-text-muted text-sm leading-relaxed">HNSW 索引的 AgentDB，实测比暴力检索快约 1.9x（2 万条）到 4.7x（5 千条）</p>
-          </div>
-
-          <div class="spotlight-card rounded-3xl p-6 reveal delay-300">
-            <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
-              <svg aria-hidden="true" class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            </div>
-            <h4 class="font-display font-semibold text-white mb-2">后台工作器</h4>
-            <p class="text-text-muted text-sm leading-relaxed">12 个自动触发的工作器，审计、优化、测试缺口全覆盖</p>
-          </div>
-
-          <div class="spotlight-card rounded-3xl p-6 reveal delay-100">
-            <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center mb-4">
-              <svg aria-hidden="true" class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-            </div>
-            <h4 class="font-display font-semibold text-white mb-2">AIDefence</h4>
-            <p class="text-text-muted text-sm leading-relaxed">CVE 加固、输入验证、路径遍历防护、提示注入拦截</p>
-          </div>
-
-          <div class="spotlight-card rounded-3xl p-6 reveal delay-200">
-            <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
-              <svg aria-hidden="true" class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-            </div>
-            <h4 class="font-display font-semibold text-white mb-2">多提供商</h4>
-            <p class="text-text-muted text-sm leading-relaxed">Claude、GPT、Gemini、Cohere、Ollama，带智能路由</p>
-          </div>
-
-          <div class="spotlight-card rounded-3xl p-6 lg:col-span-2 reveal delay-300 flex items-center gap-6">
-            <div class="hidden sm:flex w-12 h-12 rounded-xl bg-accent/10 items-center justify-center shrink-0">
-              <svg aria-hidden="true" class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            </div>
-            <div>
-              <h4 class="font-display font-semibold text-white mb-1">智能体联邦</h4>
-              <p class="text-text-muted text-sm leading-relaxed">跨安装的智能体协作，零信任安全。智能体的 Slack——跨信任边界的共享工作空间。</p>
-            </div>
-          </div>
-
-          <div class="spotlight-card rounded-3xl p-6 lg:col-span-2 reveal delay-400 flex items-center gap-6">
-            <div class="hidden sm:flex w-12 h-12 rounded-xl bg-cyan-glow/10 items-center justify-center shrink-0">
-              <svg aria-hidden="true" class="w-6 h-6 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-            </div>
-            <div>
-              <h4 class="font-display font-semibold text-white mb-1">MetaHarness 审计</h4>
-              <p class="text-text-muted text-sm leading-relaxed">上线前先审计你的智能体配置：就绪度打分（1-100）、扫描工具配置的安全问题、快照对比回归。<code class="text-accent">ruflo eject</code> 可把项目变成独立的名字自选的工具箱。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Mission Control -->
-    <section id="console" class="relative py-32 bg-bg noise">
-      <div class="absolute inset-0 bg-mesh opacity-40"></div>
-      <div class="max-w-7xl mx-auto px-6 relative z-10">
-        <div class="reveal mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">04</span>Mission Control</span>
-          <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
-            在 Claude Code 里<span class="text-text-muted">看着智能体干活</span>
-          </h2>
-          <p class="text-text-muted mt-4 max-w-2xl text-lg leading-relaxed">
-            在 Claude Code 打开 <code class="text-accent">/ruflo</code>，监控智能体工作、检查一次运行、或者让 Claude 获得操作控制台的权限。
-            需要 Claude Code 2.1.287 或更高版本。
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-100">
-            <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-              <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-white mb-2">监控工作</h3>
-            <p class="text-text-muted text-sm leading-relaxed">跟踪工作流、智能体、模型、token 用量和成本。</p>
-          </div>
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-200">
-            <div class="w-9 h-9 rounded-lg bg-cyan-glow/10 flex items-center justify-center mb-4">
-              <svg class="w-4 h-4 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-white mb-2">检查运行</h3>
-            <p class="text-text-muted text-sm leading-relaxed">搜索日志与结果、分流失败、重放一次运行、对比不同结果。</p>
-          </div>
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-300">
-            <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-              <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-white mb-2">定制控制台</h3>
-            <p class="text-text-muted text-sm leading-relaxed">预览 Orbital、在六套配色间切换、保存主题或导入主题 JSON。</p>
-          </div>
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-400">
-            <div class="w-9 h-9 rounded-lg bg-cyan-glow/10 flex items-center justify-center mb-4">
-              <svg class="w-4 h-4 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-white mb-2">控制 Claude 的权限</h3>
-            <p class="text-text-muted text-sm leading-relaxed">在设置里选 <code class="text-accent">read</code>、<code class="text-accent">write</code>、<code class="text-accent">manage</code>、<code class="text-accent">full</code>，审批用 <code class="text-accent">ask</code> 或 <code class="text-accent">auto</code>，每一步都在实时日志里。</p>
-          </div>
-        </div>
-
-        <div class="reveal delay-200 mt-8 grid md:grid-cols-2 gap-6 items-start">
-          <div class="code-block rounded-2xl text-sm overflow-hidden">
-            <div class="code-head">
-              <span class="dot bg-red-500/60"></span>
-              <span class="dot bg-yellow-500/60"></span>
-              <span class="dot bg-green-500/60"></span>
-              <span class="ml-2">在 Claude Code 中安装控制台</span>
-            </div>
-            <pre class="p-6 text-text-muted leading-relaxed overflow-x-auto">/plugin marketplace add ruvnet/ruflo
-/plugin install ruflo-console@ruflo
-/plugin install ruflo-mods@ruflo
-/reload-plugins</pre>
-          </div>
-          <div class="spotlight-card rounded-2xl p-6">
-            <h3 class="font-display font-semibold text-white mb-2">手机连接器</h3>
-            <p class="text-text-muted text-sm leading-relaxed">
-              把 RuFlo 或 Orca 手机 App 通过局域网或 Tailscale 配到这台电脑。链路端到端加密，不需要桌面端、中继或账号。
-              默认只读；加 <code class="text-accent">--full</code> 才能开终端与 Claude、Codex 的会话标签。
+      <!-- Why Ruflo -->
+      <section id="features-anchor" class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="reveal mb-14 max-w-3xl">
+            <span class="section-eyebrow"><span class="eyebrow-num">01</span>为什么选择 Ruflo</span>
+            <h2 class="section-title text-4xl sm:text-5xl mt-5">
+              一个命令，<br /><span class="dim">神经系统即刻就绪</span>
+            </h2>
+            <p class="text-ink-soft mt-5 text-lg leading-relaxed">
+              <code class="font-mono text-accent bg-paper-2 border border-line px-1.5 py-0.5 text-base">init</code>
+              把 Ruflo 的智能体、钩子、记忆和 MCP 服务器写进项目。下一次启动 Claude Code 就会用上，
+              Codex 及其他 MCP 客户端指向
+              <code class="font-mono text-accent bg-paper-2 border border-line px-1.5 py-0.5 text-base">npx -y ruflo@latest mcp start</code>
+              即可。
             </p>
-            <div class="code-block rounded-xl p-4 mt-4 text-xs overflow-x-auto">
-              <pre class="text-text-muted">ruflo phone setup
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <article class="spotlight-card p-8 reveal delay-100">
+              <div class="icon-tile accent mb-6">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+              </div>
+              <h3 class="section-title text-2xl mb-3">集群协调</h3>
+              <p class="text-muted leading-relaxed">分层、网状和自适应拓扑，带共识机制。智能体自组织成集群，通过女王主导的层级实现 Raft、拜占庭和 Gossip 协调。</p>
+            </article>
+
+            <article class="spotlight-card p-8 reveal delay-200">
+              <div class="icon-tile mb-6">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+              </div>
+              <h3 class="section-title text-2xl mb-3">自学习记忆</h3>
+              <p class="text-muted leading-relaxed">SONA 神经模式、ReasoningBank、轨迹学习。有用的轨迹和反馈可供下一轮复用，AgentDB + HNSW 让检索保持亚毫秒级。</p>
+            </article>
+
+            <article class="spotlight-card p-8 reveal delay-300">
+              <div class="icon-tile ink mb-6">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+              </div>
+              <h3 class="section-title text-2xl mb-3">企业级安全</h3>
+              <p class="text-muted leading-relaxed">AIDefence 阻止提示注入、检测 PII、安全扫描。CVE 加固、路径遍历防护、输入验证，可选的 ruflo-protector 看守无人值守的智能体。</p>
+            </article>
+
+            <article class="spotlight-card p-8 reveal delay-100">
+              <div class="icon-tile mb-6">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              </div>
+              <h3 class="section-title text-2xl mb-3">智能路由</h3>
+              <p class="text-muted leading-relaxed">89% 准确率的任务路由。支持 Claude、GPT、Gemini、Cohere、Ollama 等 5 家提供商，带智能故障转移。</p>
+            </article>
+
+            <article class="spotlight-card p-8 reveal delay-200">
+              <div class="icon-tile accent mb-6">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+              </div>
+              <h3 class="section-title text-2xl mb-3">插件生态</h3>
+              <p class="text-muted leading-relaxed">48 个原生 Claude Code 插件 + 14 个仓库内 npm 插件。涵盖核心编排、记忆、智能、安全、DevOps 等领域。</p>
+            </article>
+
+            <article class="spotlight-card p-8 reveal delay-300">
+              <div class="icon-tile ink mb-6">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </div>
+              <h3 class="section-title text-2xl mb-3">智能体联邦</h3>
+              <p class="text-muted leading-relaxed">跨机器/组织的智能体安全地发现、认证和交换工作。零信任架构，mTLS + ed25519 验证，PII 自动脱敏。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture -->
+      <section id="architecture" class="py-20 sm:py-28 border-t-2 border-ink bg-paper-2/40">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="reveal mb-14 max-w-3xl">
+            <span class="section-eyebrow"><span class="eyebrow-num">02</span>架构概览</span>
+            <h2 class="section-title text-4xl sm:text-5xl mt-5">
+              分层编排，<span class="dim">层层智能</span>
+            </h2>
+            <p class="text-ink-soft mt-5 text-lg leading-relaxed">
+              模型负责写，载体给它工具、记忆、循环、沙箱和控制。Ruflo 是 Claude Code 与 Codex 之外的执行层。
+            </p>
+          </div>
+
+          <div class="reveal space-y-4 max-w-5xl">
+            <div class="arch-row">
+              <span class="arch-index">I</span>
+              <h3 class="section-title text-xl">用户层</h3>
+              <p class="text-muted">Claude Code / Codex / CLI —— 自然语言交互入口</p>
+            </div>
+            <div class="arch-row">
+              <span class="arch-index">II</span>
+              <h3 class="section-title text-xl">编排层</h3>
+              <p class="text-muted">MCP 服务器、路由器、27 个钩子 —— 智能任务分发</p>
+            </div>
+            <div class="arch-row">
+              <span class="arch-index">III</span>
+              <h3 class="section-title text-xl">集群协调</h3>
+              <p class="text-muted">女王、拓扑、共识 —— 分层、网状和自适应拓扑</p>
+            </div>
+            <div class="arch-row">
+              <span class="arch-index">IV</span>
+              <h3 class="section-title text-xl">100+ 专业智能体</h3>
+              <p class="text-muted">编码器、测试器、审查员、架构师、安全专家……</p>
+            </div>
+            <div class="arch-row">
+              <span class="arch-index">V</span>
+              <h3 class="section-title text-xl">记忆与学习</h3>
+              <p class="text-muted">AgentDB、HNSW、SONA、ReasoningBank —— 每次运行都更聪明</p>
+            </div>
+            <div class="arch-row">
+              <span class="arch-index">VI</span>
+              <h3 class="section-title text-xl">LLM 提供商</h3>
+              <p class="text-muted">Claude、GPT、Gemini、Cohere、Ollama —— 多模型统一接入</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="py-20 sm:py-28 border-t-2 border-ink">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="reveal mb-14">
+            <span class="section-eyebrow"><span class="eyebrow-num">03</span>核心能力</span>
+            <h2 class="section-title text-4xl sm:text-5xl mt-5">你将获得什么</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <article class="spotlight-card card-dark p-8 lg:col-span-2 lg:row-span-2 reveal delay-100 flex flex-col justify-between">
+              <div>
+                <span class="tag !bg-transparent !text-paper border-paper mb-6"><span class="w-2 h-2 bg-accent inline-block"></span>100+ 智能体</span>
+                <h3 class="section-title text-3xl mb-4 mt-6">专业智能体军团</h3>
+                <p class="text-[#b8b09a] leading-relaxed max-w-md">
+                  用于编码、测试、安全、文档、架构的专业智能体，开箱即用。每个智能体都经过专门训练，拥有独立的记忆空间和行为模式。
+                </p>
+              </div>
+              <div class="mt-10 flex flex-wrap gap-2">
+                <span class="chip">编码器</span>
+                <span class="chip">测试器</span>
+                <span class="chip">审查员</span>
+                <span class="chip">架构师</span>
+                <span class="chip">安全专家</span>
+              </div>
+            </article>
+
+            <article class="spotlight-card p-6 reveal delay-200">
+              <div class="icon-tile mb-4">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
+              </div>
+              <h4 class="section-title text-lg mb-2">向量记忆</h4>
+              <p class="text-muted text-sm leading-relaxed">HNSW 索引的 AgentDB，实测比暴力检索快约 1.9x（2 万条）到 4.7x（5 千条）</p>
+            </article>
+
+            <article class="spotlight-card p-6 reveal delay-300">
+              <div class="icon-tile accent mb-4">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </div>
+              <h4 class="section-title text-lg mb-2">后台工作器</h4>
+              <p class="text-muted text-sm leading-relaxed">12 个自动触发的工作器，审计、优化、测试缺口全覆盖</p>
+            </article>
+
+            <article class="spotlight-card p-6 reveal delay-100">
+              <div class="icon-tile ink mb-4">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+              </div>
+              <h4 class="section-title text-lg mb-2">AIDefence</h4>
+              <p class="text-muted text-sm leading-relaxed">CVE 加固、输入验证、路径遍历防护、提示注入拦截</p>
+            </article>
+
+            <article class="spotlight-card p-6 reveal delay-200">
+              <div class="icon-tile mb-4">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              </div>
+              <h4 class="section-title text-lg mb-2">多提供商</h4>
+              <p class="text-muted text-sm leading-relaxed">Claude、GPT、Gemini、Cohere、Ollama，带智能路由</p>
+            </article>
+
+            <article class="spotlight-card p-6 lg:col-span-2 reveal delay-300 flex items-start gap-5">
+              <div class="icon-tile accent">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </div>
+              <div>
+                <h4 class="section-title text-lg mb-1">智能体联邦</h4>
+                <p class="text-muted text-sm leading-relaxed">跨安装的智能体协作，零信任安全。智能体的 Slack——跨信任边界的共享工作空间。</p>
+              </div>
+            </article>
+
+            <article class="spotlight-card p-6 lg:col-span-2 reveal delay-400 flex items-start gap-5">
+              <div class="icon-tile">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+              </div>
+              <div>
+                <h4 class="section-title text-lg mb-1">MetaHarness 审计</h4>
+                <p class="text-muted text-sm leading-relaxed">
+                  上线前先审计你的智能体配置：就绪度打分（1-100）、扫描工具配置的安全问题、快照对比回归。
+                  <code class="font-mono text-accent">ruflo eject</code> 可把项目变成独立的名字自选的工具箱。
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission Control (dark band) -->
+      <section id="console" class="dark-band py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="reveal mb-14 max-w-3xl">
+            <span class="section-eyebrow"><span class="eyebrow-num">04</span>Mission Control</span>
+            <h2 class="section-title text-4xl sm:text-5xl mt-5">
+              在 Claude Code 里<span class="dim">看着智能体干活</span>
+            </h2>
+            <p class="text-[#b8b09a] mt-5 text-lg leading-relaxed">
+              在 Claude Code 打开 <code class="font-mono text-[#e4572e]">/ruflo</code>，监控智能体工作、检查一次运行、或者让 Claude 获得操作控制台的权限。
+              需要 Claude Code 2.1.287 或更高版本。
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <article class="dark-card p-6 reveal delay-100">
+              <div class="icon-tile mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" /></svg>
+              </div>
+              <h3 class="section-title text-lg mb-2">监控工作</h3>
+              <p class="text-[#a39b84] text-sm leading-relaxed">跟踪工作流、智能体、模型、token 用量和成本。</p>
+            </article>
+            <article class="dark-card p-6 reveal delay-200">
+              <div class="icon-tile mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" /></svg>
+              </div>
+              <h3 class="section-title text-lg mb-2">检查运行</h3>
+              <p class="text-[#a39b84] text-sm leading-relaxed">搜索日志与结果、分流失败、重放一次运行、对比不同结果。</p>
+            </article>
+            <article class="dark-card p-6 reveal delay-300">
+              <div class="icon-tile mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>
+              </div>
+              <h3 class="section-title text-lg mb-2">定制控制台</h3>
+              <p class="text-[#a39b84] text-sm leading-relaxed">预览 Orbital、在六套配色间切换、保存主题或导入主题 JSON。</p>
+            </article>
+            <article class="dark-card p-6 reveal delay-400">
+              <div class="icon-tile mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+              </div>
+              <h3 class="section-title text-lg mb-2">控制 Claude 的权限</h3>
+              <p class="text-[#a39b84] text-sm leading-relaxed">
+                在设置里选 <code class="font-mono text-[#e4572e]">read</code>、<code class="font-mono text-[#e4572e]">write</code>、<code class="font-mono text-[#e4572e]">manage</code>、<code class="font-mono text-[#e4572e]">full</code>，审批用 <code class="font-mono text-[#e4572e]">ask</code> 或 <code class="font-mono text-[#e4572e]">auto</code>，每一步都在实时日志里。
+              </p>
+            </article>
+          </div>
+
+          <div class="reveal delay-200 mt-8 grid lg:grid-cols-2 gap-6 items-start">
+            <div class="code-block overflow-hidden">
+              <div class="code-head">
+                <span class="dot" style="background: #e4572e"></span>
+                <span class="dot" style="background: #d9e021"></span>
+                <span class="dot" style="background: #7ba05b"></span>
+                <span class="ml-2">在 Claude Code 中安装控制台</span>
+              </div>
+              <pre class="p-5 sm:p-6 text-sm leading-relaxed overflow-x-auto"><span class="tk">/plugin</span> marketplace add ruvnet/ruflo
+<span class="tk">/plugin</span> install ruflo-console@ruflo
+<span class="tk">/plugin</span> install ruflo-mods@ruflo
+<span class="tk">/reload-plugins</span></pre>
+            </div>
+            <div class="dark-card p-6">
+              <h3 class="section-title text-lg mb-2">手机连接器</h3>
+              <p class="text-[#a39b84] text-sm leading-relaxed">
+                把 RuFlo 或 Orca 手机 App 通过局域网或 Tailscale 配到这台电脑。链路端到端加密，不需要桌面端、中继或账号。
+                默认只读；加 <code class="font-mono text-[#e4572e]">--full</code> 才能开终端与 Claude、Codex 的会话标签。
+              </p>
+              <div class="code-block mt-4" style="box-shadow: none">
+                <pre class="p-4 text-xs leading-relaxed overflow-x-auto">ruflo phone setup
 ruflo phone daemon start --full
 ruflo phone pair --full</pre>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Plugins Section -->
-    <section id="plugins" class="relative py-32 bg-bg">
-      <div class="max-w-7xl mx-auto px-6 relative z-10">
-        <div class="reveal mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">05</span>插件生态</span>
-          <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
-            48 个原生插件，<span class="text-text-muted">无限扩展</span>
-          </h2>
+      <!-- Plugins -->
+      <section id="plugins" class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="reveal mb-14">
+            <span class="section-eyebrow"><span class="eyebrow-num">05</span>插件生态</span>
+            <h2 class="section-title text-4xl sm:text-5xl mt-5">
+              48 个原生插件，<span class="dim">无限扩展</span>
+            </h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <article class="spotlight-card p-7 reveal delay-100">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="icon-tile !w-10 !h-10">
+                  <svg aria-hidden="true" class="w-4 h-4 cat-core" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                </span>
+                <h3 class="section-title text-lg">核心与编排</h3>
+              </div>
+              <ul class="space-y-2.5 text-sm text-muted">
+                <li class="font-mono">ruflo-core <span class="text-faint">— 基础框架</span></li>
+                <li class="font-mono">ruflo-swarm <span class="text-faint">— 集群协调</span></li>
+                <li class="font-mono">ruflo-console <span class="text-faint">— Claude Code 内驾驶舱</span></li>
+                <li class="font-mono">ruflo-mods <span class="text-faint">— 进程内路由与策略</span></li>
+                <li class="font-mono">ruflo-autopilot <span class="text-faint">— 自主运行</span></li>
+                <li class="font-mono">ruflo-federation <span class="text-faint">— 跨机协作</span></li>
+              </ul>
+            </article>
+
+            <article class="spotlight-card p-7 reveal delay-200">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="icon-tile !w-10 !h-10">
+                  <svg aria-hidden="true" class="w-4 h-4 cat-memory" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
+                </span>
+                <h3 class="section-title text-lg">记忆与知识</h3>
+              </div>
+              <ul class="space-y-2.5 text-sm text-muted">
+                <li class="font-mono">ruflo-agentdb <span class="text-faint">— 向量数据库</span></li>
+                <li class="font-mono">ruflo-rag-memory <span class="text-faint">— 智能检索</span></li>
+                <li class="font-mono">ruflo-rvf <span class="text-faint">— 跨会话记忆</span></li>
+                <li class="font-mono">ruflo-ruvector <span class="text-faint">— GPU 加速搜索</span></li>
+                <li class="font-mono">ruflo-knowledge-graph <span class="text-faint">— 关系图</span></li>
+              </ul>
+            </article>
+
+            <article class="spotlight-card p-7 reveal delay-300">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="icon-tile !w-10 !h-10">
+                  <svg aria-hidden="true" class="w-4 h-4 cat-intelligence" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                </span>
+                <h3 class="section-title text-lg">智能与学习</h3>
+              </div>
+              <ul class="space-y-2.5 text-sm text-muted">
+                <li class="font-mono">ruflo-intelligence <span class="text-faint">— 自我学习</span></li>
+                <li class="font-mono">ruflo-graph-intelligence <span class="text-faint">— 图推理</span></li>
+                <li class="font-mono">ruflo-daa <span class="text-faint">— 动态行为</span></li>
+                <li class="font-mono">ruflo-ruvllm <span class="text-faint">— 本地 LLM</span></li>
+                <li class="font-mono">ruflo-goals <span class="text-faint">— 目标分解</span></li>
+              </ul>
+            </article>
+
+            <article class="spotlight-card p-7 reveal delay-100">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="icon-tile !w-10 !h-10">
+                  <svg aria-hidden="true" class="w-4 h-4 cat-devops" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                </span>
+                <h3 class="section-title text-lg">代码质量</h3>
+              </div>
+              <ul class="space-y-2.5 text-sm text-muted">
+                <li class="font-mono">ruflo-testgen <span class="text-faint">— 自动生成测试</span></li>
+                <li class="font-mono">ruflo-browser <span class="text-faint">— Playwright</span></li>
+                <li class="font-mono">ruflo-jujutsu <span class="text-faint">— Git 分析</span></li>
+                <li class="font-mono">ruflo-rure <span class="text-faint">— 本地应用静态分析</span></li>
+                <li class="font-mono">ruflo-docs <span class="text-faint">— 自动文档</span></li>
+              </ul>
+            </article>
+
+            <article class="spotlight-card p-7 reveal delay-200">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="icon-tile !w-10 !h-10">
+                  <svg aria-hidden="true" class="w-4 h-4 cat-security" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                </span>
+                <h3 class="section-title text-lg">安全与合规</h3>
+              </div>
+              <ul class="space-y-2.5 text-sm text-muted">
+                <li class="font-mono">ruflo-security-audit <span class="text-faint">— CVE 扫描</span></li>
+                <li class="font-mono">ruflo-aidefence <span class="text-faint">— 提示注入拦截</span></li>
+                <li class="font-mono">ruflo-protector <span class="text-faint">— 无人值守看守</span></li>
+              </ul>
+            </article>
+
+            <article class="spotlight-card p-7 reveal delay-300">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="icon-tile !w-10 !h-10">
+                  <svg aria-hidden="true" class="w-4 h-4 cat-ext" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" /></svg>
+                </span>
+                <h3 class="section-title text-lg">更多插件</h3>
+              </div>
+              <ul class="space-y-2.5 text-sm text-muted">
+                <li class="font-mono">ruflo-metaharness <span class="text-faint">— 配置审计</span></li>
+                <li class="font-mono">ruflo-arena <span class="text-faint">— 策略竞赛</span></li>
+                <li class="font-mono">ruflo-sparc <span class="text-faint">— 5 阶段方法论</span></li>
+                <li class="font-mono">ruflo-agent <span class="text-faint">— WASM 沙箱与托管智能体</span></li>
+                <li class="font-mono">ruflo-ruos <span class="text-faint">— 云端桌面运行智能体</span></li>
+              </ul>
+            </article>
+          </div>
         </div>
+      </section>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-100">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center">
-                <svg aria-hidden="true" class="w-4 h-4 cat-core" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
-              </div>
-              <h3 class="font-display font-semibold text-white">核心与编排</h3>
-            </div>
-            <ul class="space-y-2 text-sm text-text-muted">
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>ruflo-core — 基础框架</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>ruflo-swarm — 集群协调</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>ruflo-console — Claude Code 内驾驶舱</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>ruflo-mods — 进程内路由与策略</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>ruflo-autopilot — 自主运行</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>ruflo-federation — 跨机协作</li>
-            </ul>
+      <!-- Federation -->
+      <section id="federation" class="py-20 sm:py-28 border-t-2 border-ink bg-paper-2/40">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="reveal mb-14 max-w-3xl">
+            <span class="section-eyebrow"><span class="eyebrow-num">06</span>智能体联邦</span>
+            <h2 class="section-title text-4xl sm:text-5xl mt-5">智能体的 Slack</h2>
+            <p class="text-ink-soft mt-5 text-lg leading-relaxed">
+              跨信任边界的共享工作空间——不同机器、组织或云区域上的智能体相互发现、证明身份并协作完成任务。
+            </p>
           </div>
 
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-200">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-8 h-8 rounded-lg bg-cyan-glow/10 flex items-center justify-center">
-                <svg aria-hidden="true" class="w-4 h-4 cat-memory" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
-              </div>
-              <h3 class="font-display font-semibold text-white">记忆与知识</h3>
-            </div>
-            <ul class="space-y-2 text-sm text-text-muted">
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-cyan-glow"></span>ruflo-agentdb — 向量数据库</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-cyan-glow"></span>ruflo-rag-memory — 智能检索</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-cyan-glow"></span>ruflo-rvf — 跨会话记忆</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-cyan-glow"></span>ruflo-ruvector — GPU 加速搜索</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-cyan-glow"></span>ruflo-knowledge-graph — 关系图</li>
-            </ul>
-          </div>
-
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-300">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center">
-                <svg aria-hidden="true" class="w-4 h-4 cat-intelligence" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-              </div>
-              <h3 class="font-display font-semibold text-white">智能与学习</h3>
-            </div>
-            <ul class="space-y-2 text-sm text-text-muted">
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-yellow-500"></span>ruflo-intelligence — 自我学习</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-yellow-500"></span>ruflo-graph-intelligence — 图推理</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-yellow-500"></span>ruflo-daa — 动态行为</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-yellow-500"></span>ruflo-ruvllm — 本地 LLM</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-yellow-500"></span>ruflo-goals — 目标分解</li>
-            </ul>
-          </div>
-
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-100">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
-                <svg aria-hidden="true" class="w-4 h-4 cat-devops" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
-              </div>
-              <h3 class="font-display font-semibold text-white">代码质量</h3>
-            </div>
-            <ul class="space-y-2 text-sm text-text-muted">
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-blue-500"></span>ruflo-testgen — 自动生成测试</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-blue-500"></span>ruflo-browser — Playwright</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-blue-500"></span>ruflo-jujutsu — Git 分析</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-blue-500"></span>ruflo-rure — 本地应用静态分析</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-blue-500"></span>ruflo-docs — 自动文档</li>
-            </ul>
-          </div>
-
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-200">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center">
-                <svg aria-hidden="true" class="w-4 h-4 cat-security" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-              </div>
-              <h3 class="font-display font-semibold text-white">安全与合规</h3>
-            </div>
-            <ul class="space-y-2 text-sm text-text-muted">
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-red-400"></span>ruflo-security-audit — CVE 扫描</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-red-400"></span>ruflo-aidefence — 提示注入拦截</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-red-400"></span>ruflo-protector — 无人值守看守</li>
-            </ul>
-          </div>
-
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-300">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center">
-                <svg aria-hidden="true" class="w-4 h-4 cat-ext" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" /></svg>
-              </div>
-              <h3 class="font-display font-semibold text-white">更多插件</h3>
-            </div>
-            <ul class="space-y-2 text-sm text-text-muted">
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-purple-400"></span>ruflo-metaharness — 配置审计</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-purple-400"></span>ruflo-arena — 策略竞赛</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-purple-400"></span>ruflo-sparc — 5 阶段方法论</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-purple-400"></span>ruflo-agent — WASM 沙箱与托管智能体</li>
-              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-purple-400"></span>ruflo-ruos — 云端桌面运行智能体</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Federation Section -->
-    <section id="federation" class="relative py-32 bg-bg">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="reveal mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">06</span>智能体联邦</span>
-          <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">智能体的 Slack</h2>
-          <p class="text-text-muted mt-4 max-w-2xl text-lg leading-relaxed">
-            跨信任边界的共享工作空间——不同机器、组织或云区域上的智能体相互发现、证明身份并协作完成任务。
-          </p>
-        </div>
-
-        <div class="reveal delay-100 mb-16">
-          <div class="code-block rounded-2xl p-8">
-            <pre class="text-sm leading-loose text-text-muted overflow-x-auto">
-<span class="text-white">你的智能体</span> --> [ 移除密钥 ] --> [ 签名消息 ] --> [ 加密通道 ]
+          <div class="reveal delay-100 mb-12 code-block overflow-x-auto">
+            <pre class="p-6 sm:p-8 text-sm leading-loose whitespace-pre"><span class="tkw">你的智能体</span> → [ 移除密钥 ] → [ 签名消息 ] → [ 加密通道 ]
                  邮箱、社保号、       证明它来自        传输过程中
                  密钥已剥离          你                 无人可读
-                                                                |
-                                                                v
-<span class="text-white">他们的智能体</span> &lt;-- [ 阻止攻击 ] &lt;-- [ 检查身份 ] &lt;------+
+                                                                │
+                                                                ↓
+<span class="tkw">他们的智能体</span> ← [ 阻止攻击 ] ← [ 检查身份 ] ←──────┘
                  阻止提示注入        拒绝伪造
 
-                          <span class="text-accent">两侧都有审计追踪。</span>
-                  <span class="text-cyan-glow">信任随时间建立。不良行为 = 立即降级。</span></pre>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-100">
-            <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
-              <svg aria-hidden="true" class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-white mb-2">零信任联邦</h3>
-            <p class="text-text-muted text-sm leading-relaxed">远程智能体初始不受信任。通过 mTLS + ed25519 挑战-响应证明身份。无 API 密钥，无共享密钥。</p>
+          <span class="tk">两侧都有审计追踪。</span>
+          <span class="tkl">信任随时间建立。不良行为 = 立即降级。</span></pre>
           </div>
 
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-200">
-            <div class="w-10 h-10 rounded-xl bg-cyan-glow/10 flex items-center justify-center mb-4">
-              <svg aria-hidden="true" class="w-5 h-5 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-white mb-2">PII 门控数据流</h3>
-            <p class="text-text-muted text-sm leading-relaxed">14 类型检测管道扫描每条出站消息。按信任级别策略：阻止、编辑、哈希或通过。自适应校准减少误报。</p>
-          </div>
-
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-300">
-            <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
-              <svg aria-hidden="true" class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-white mb-2">行为信任评分</h3>
-            <p class="text-text-muted text-sm leading-relaxed">公式（0.4×成功率 + 0.2×正常运行时间 + 0.2×威胁 + 0.2×完整性）持续评估对等方。升级需要历史记录；降级是即时的。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Comparison Table -->
-    <section class="relative py-32 bg-bg noise">
-      <div class="absolute inset-0 bg-mesh opacity-30"></div>
-      <div class="max-w-4xl mx-auto px-6 relative z-10">
-        <div class="reveal text-center mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">07</span>对比</span>
-          <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
-            有 Ruflo <span class="text-text-muted">vs</span> 没有
-          </h2>
-        </div>
-
-        <div class="reveal overflow-x-auto" role="region" aria-label="Ruflo 与 Claude Code 功能对比" tabindex="0">
-          <table class="w-full feature-table text-sm">
-            <caption class="sr-only">Ruflo 与仅用 Claude Code 的能力对比</caption>
-            <thead>
-              <tr>
-                <th class="text-left py-4 px-6 rounded-tl-xl font-display font-semibold text-white">能力</th>
-                <th class="text-center py-4 px-6 font-display font-semibold text-text-muted">仅 Claude Code</th>
-                <th class="text-center py-4 px-6 rounded-tr-xl font-display font-semibold text-accent">+ Ruflo</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="py-4 px-6 text-white font-medium">智能体协作</td>
-                <td class="py-4 px-6 text-center text-text-muted">孤立，无共享上下文</td>
-                <td class="py-4 px-6 text-center text-cyan-glow font-medium">带共享记忆和共识的集群</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-6 text-white font-medium">协调</td>
-                <td class="py-4 px-6 text-center text-text-muted">手动编排</td>
-                <td class="py-4 px-6 text-center text-cyan-glow font-medium">女王主导的层级（Raft、拜占庭、Gossip）</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-6 text-white font-medium">记忆</td>
-                <td class="py-4 px-6 text-center text-text-muted">仅会话</td>
-                <td class="py-4 px-6 text-center text-cyan-glow font-medium">HNSW 向量记忆，亚毫秒检索</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-6 text-white font-medium">学习</td>
-                <td class="py-4 px-6 text-center text-text-muted">静态行为</td>
-                <td class="py-4 px-6 text-center text-cyan-glow font-medium">SONA 自学习，带模式匹配</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-6 text-white font-medium">任务路由</td>
-                <td class="py-4 px-6 text-center text-text-muted">你决定</td>
-                <td class="py-4 px-6 text-center text-cyan-glow font-medium">智能路由（89% 准确率）</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-6 text-white font-medium">后台工作器</td>
-                <td class="py-4 px-6 text-center text-text-muted">无</td>
-                <td class="py-4 px-6 text-center text-cyan-glow font-medium">12 个自动触发的工作器</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-6 text-white font-medium">LLM 提供商</td>
-                <td class="py-4 px-6 text-center text-text-muted">仅 Anthropic</td>
-                <td class="py-4 px-6 text-center text-cyan-glow font-medium">5 个提供商，带故障转移</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-6 text-white font-medium rounded-bl-xl">安全</td>
-                <td class="py-4 px-6 text-center text-text-muted">标准</td>
-                <td class="py-4 px-6 text-center text-cyan-glow font-medium rounded-br-xl">CVE 加固，带 AIDefence</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Start -->
-    <section id="start" class="relative py-32 bg-bg">
-      <div class="max-w-5xl mx-auto px-6">
-        <div class="reveal text-center mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">08</span>快速开始</span>
-          <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
-            一个命令，<span class="text-text-muted">即刻启动</span>
-          </h2>
-          <p class="text-text-muted mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
-            在项目目录运行 <code class="text-accent">npx ruflo@latest init</code>，然后在同一目录打开 Claude Code，给它一个真实任务。
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="spotlight-card rounded-2xl p-8 reveal delay-100">
-            <div class="flex items-center gap-3 mb-6">
-              <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
-                <svg aria-hidden="true" class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          <div class="grid md:grid-cols-3 gap-6">
+            <article class="spotlight-card p-7 reveal delay-100">
+              <div class="icon-tile accent mb-5">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
               </div>
-              <h3 class="font-display font-semibold text-xl text-white">CLI 初始化</h3>
-              <span class="step-num ml-auto">01</span>
-            </div>
-            <div class="code-block rounded-xl p-5 text-sm overflow-x-auto">
-              <pre class="text-text-muted"><span class="text-accent"># 交互式向导（所有平台通用）</span>
+              <h3 class="section-title text-xl mb-2">零信任联邦</h3>
+              <p class="text-muted text-sm leading-relaxed">远程智能体初始不受信任。通过 mTLS + ed25519 挑战-响应证明身份。无 API 密钥，无共享密钥。</p>
+            </article>
+
+            <article class="spotlight-card p-7 reveal delay-200">
+              <div class="icon-tile mb-5">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+              </div>
+              <h3 class="section-title text-xl mb-2">PII 门控数据流</h3>
+              <p class="text-muted text-sm leading-relaxed">14 类型检测管道扫描每条出站消息。按信任级别策略：阻止、编辑、哈希或通过。自适应校准减少误报。</p>
+            </article>
+
+            <article class="spotlight-card p-7 reveal delay-300">
+              <div class="icon-tile ink mb-5">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" /></svg>
+              </div>
+              <h3 class="section-title text-xl mb-2">行为信任评分</h3>
+              <p class="text-muted text-sm leading-relaxed">公式（0.4×成功率 + 0.2×正常运行时间 + 0.2×威胁 + 0.2×完整性）持续评估对等方。升级需要历史记录；降级是即时的。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison -->
+      <section class="py-20 sm:py-28 border-t-2 border-ink">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6">
+          <div class="reveal mb-14">
+            <span class="section-eyebrow"><span class="eyebrow-num">07</span>对比</span>
+            <h2 class="section-title text-4xl sm:text-5xl mt-5">
+              有 Ruflo <span class="dim">vs</span> 没有
+            </h2>
+          </div>
+
+          <div class="reveal overflow-x-auto" role="region" aria-label="Ruflo 与 Claude Code 功能对比" tabindex="0">
+            <table class="feature-table text-sm">
+              <caption class="sr-only">Ruflo 与仅用 Claude Code 的能力对比</caption>
+              <thead>
+                <tr>
+                  <th class="py-4 px-6 font-semibold">能力</th>
+                  <th class="py-4 px-6 font-semibold text-center">仅 Claude Code</th>
+                  <th class="py-4 px-6 font-semibold text-center">+ Ruflo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="py-4 px-6 font-semibold">智能体协作</td>
+                  <td class="py-4 px-6 text-center text-muted">孤立，无共享上下文</td>
+                  <td class="py-4 px-6 text-center font-semibold text-accent">带共享记忆和共识的集群</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-semibold">协调</td>
+                  <td class="py-4 px-6 text-center text-muted">手动编排</td>
+                  <td class="py-4 px-6 text-center font-semibold text-accent">女王主导的层级（Raft、拜占庭、Gossip）</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-semibold">记忆</td>
+                  <td class="py-4 px-6 text-center text-muted">仅会话</td>
+                  <td class="py-4 px-6 text-center font-semibold text-accent">HNSW 向量记忆，亚毫秒检索</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-semibold">学习</td>
+                  <td class="py-4 px-6 text-center text-muted">静态行为</td>
+                  <td class="py-4 px-6 text-center font-semibold text-accent">SONA 自学习，带模式匹配</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-semibold">任务路由</td>
+                  <td class="py-4 px-6 text-center text-muted">你决定</td>
+                  <td class="py-4 px-6 text-center font-semibold text-accent">智能路由（89% 准确率）</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-semibold">后台工作器</td>
+                  <td class="py-4 px-6 text-center text-muted">无</td>
+                  <td class="py-4 px-6 text-center font-semibold text-accent">12 个自动触发的工作器</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-semibold">LLM 提供商</td>
+                  <td class="py-4 px-6 text-center text-muted">仅 Anthropic</td>
+                  <td class="py-4 px-6 text-center font-semibold text-accent">5 个提供商，带故障转移</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-semibold">安全</td>
+                  <td class="py-4 px-6 text-center text-muted">标准</td>
+                  <td class="py-4 px-6 text-center font-semibold text-accent">CVE 加固，带 AIDefence</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Start -->
+      <section id="start" class="py-20 sm:py-28 border-t-2 border-ink bg-paper-2/40">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="reveal mb-14 max-w-3xl">
+            <span class="section-eyebrow"><span class="eyebrow-num">08</span>快速开始</span>
+            <h2 class="section-title text-4xl sm:text-5xl mt-5">
+              一个命令，<span class="dim">即刻启动</span>
+            </h2>
+            <p class="text-ink-soft mt-5 text-lg leading-relaxed">
+              在项目目录运行
+              <code class="font-mono text-accent bg-paper-2 border border-line px-1.5 py-0.5 text-base">npx ruflo@latest init</code>，
+              然后在同一目录打开 Claude Code，给它一个真实任务。
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <article class="spotlight-card p-8 reveal delay-100">
+              <div class="flex items-start gap-3 mb-6">
+                <span class="icon-tile accent">
+                  <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                </span>
+                <h3 class="section-title text-xl pt-2">CLI 初始化</h3>
+                <span class="step-num">01</span>
+              </div>
+              <div class="code-block overflow-x-auto" style="box-shadow: none">
+                <pre class="p-5 text-sm leading-relaxed"><span class="tkc"># 交互式向导（所有平台通用）</span>
 npx ruflo@latest init wizard
 
-<span class="text-accent"># 快速非交互初始化</span>
+<span class="tkc"># 快速非交互初始化</span>
 npx ruflo@latest init
 
-<span class="text-accent"># 或全局安装</span>
+<span class="tkc"># 或全局安装</span>
 npm install -g ruflo@latest</pre>
-            </div>
-          </div>
-
-          <div class="spotlight-card rounded-2xl p-8 reveal delay-200">
-            <div class="flex items-center gap-3 mb-6">
-              <div class="w-10 h-10 rounded-xl bg-cyan-glow/10 flex items-center justify-center">
-                <svg aria-hidden="true" class="w-5 h-5 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
               </div>
-              <h3 class="font-display font-semibold text-xl text-white">Claude Code 插件</h3>
-              <span class="step-num ml-auto">02</span>
-            </div>
-            <div class="code-block rounded-xl p-5 text-sm overflow-x-auto">
-              <pre class="text-text-muted"><span class="text-accent"># 添加市场</span>
+            </article>
+
+            <article class="spotlight-card p-8 reveal delay-200">
+              <div class="flex items-start gap-3 mb-6">
+                <span class="icon-tile">
+                  <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                </span>
+                <h3 class="section-title text-xl pt-2">Claude Code 插件</h3>
+                <span class="step-num">02</span>
+              </div>
+              <div class="code-block overflow-x-auto" style="box-shadow: none">
+                <pre class="p-5 text-sm leading-relaxed"><span class="tkc"># 添加市场</span>
 /plugin marketplace add ruvnet/ruflo
 
-<span class="text-accent"># 安装核心 + 控制台 + 策略</span>
+<span class="tkc"># 安装核心 + 控制台 + 策略</span>
 /plugin install ruflo-core@ruflo
 /plugin install ruflo-console@ruflo
 /plugin install ruflo-mods@ruflo
 /reload-plugins</pre>
-            </div>
-          </div>
-
-          <div class="spotlight-card rounded-2xl p-8 reveal delay-100 md:col-span-2">
-            <div class="flex items-center gap-3 mb-6">
-              <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
-                <svg aria-hidden="true" class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" /></svg>
               </div>
-              <h3 class="font-display font-semibold text-xl text-white">MCP 服务器</h3>
-              <span class="step-num ml-auto">03</span>
-            </div>
-            <div class="code-block rounded-xl p-5 text-sm overflow-x-auto">
-              <pre class="text-text-muted"><span class="text-accent"># 在 Claude Code 中添加 Ruflo 作为 MCP 服务器</span>
+            </article>
+
+            <article class="spotlight-card p-8 reveal delay-100 md:col-span-2">
+              <div class="flex items-start gap-3 mb-6">
+                <span class="icon-tile ink">
+                  <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" /></svg>
+                </span>
+                <h3 class="section-title text-xl pt-2">MCP 服务器</h3>
+                <span class="step-num">03</span>
+              </div>
+              <div class="code-block overflow-x-auto" style="box-shadow: none">
+                <pre class="p-5 text-sm leading-relaxed"><span class="tkc"># 在 Claude Code 中添加 Ruflo 作为 MCP 服务器</span>
 claude mcp add claude-flow -- npx ruflo@latest mcp start</pre>
-            </div>
+              </div>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Ecosystem -->
-    <section class="relative py-32 bg-bg noise">
-      <div class="max-w-7xl mx-auto px-6 relative z-10">
-        <div class="reveal mb-16">
-          <span class="section-eyebrow text-accent text-sm font-semibold tracking-wider uppercase"><span class="eyebrow-num">09</span>生态</span>
-          <h2 class="font-display font-bold text-4xl md:text-5xl tracking-tight text-white mt-3">
-            不只是 Ruflo
-          </h2>
+      <!-- Ecosystem -->
+      <section class="py-20 sm:py-28 border-t-2 border-ink">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="reveal mb-14">
+            <span class="section-eyebrow"><span class="eyebrow-num">09</span>生态</span>
+            <h2 class="section-title text-4xl sm:text-5xl mt-5">不只是 Ruflo</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <article class="spotlight-card p-7 reveal delay-100">
+              <div class="icon-tile accent mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+              </div>
+              <h3 class="section-title text-xl mb-2">ruOS</h3>
+              <p class="text-muted text-sm leading-relaxed">一台会自己干活的桌面，通过 MCP 连到 Claude 或 ChatGPT。连到 <code class="font-mono text-accent">https://ruos.cognitum.one/mcp</code> 即可。</p>
+            </article>
+            <article class="spotlight-card p-7 reveal delay-200">
+              <div class="icon-tile mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
+              </div>
+              <h3 class="section-title text-xl mb-2">RuVector</h3>
+              <p class="text-muted text-sm leading-relaxed">给智能体的本地向量搜索与持久上下文。运行 <code class="font-mono text-accent">npx ruvector</code> 开始。</p>
+            </article>
+            <article class="spotlight-card p-7 reveal delay-300">
+              <div class="icon-tile ink mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </div>
+              <h3 class="section-title text-xl mb-2">Cognitum One</h3>
+              <p class="text-muted text-sm leading-relaxed">面向环境智能的边缘基础设施，也是 Ruflo 底层引擎所在。</p>
+            </article>
+          </div>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-100">
-            <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-              <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-white mb-2">ruOS</h3>
-            <p class="text-text-muted text-sm leading-relaxed">一台会自己干活的桌面，通过 MCP 连到 Claude 或 ChatGPT。连到 <code class="text-accent">https://ruos.cognitum.one/mcp</code> 即可。</p>
-          </div>
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-200">
-            <div class="w-9 h-9 rounded-lg bg-cyan-glow/10 flex items-center justify-center mb-4">
-              <svg class="w-4 h-4 text-cyan-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-white mb-2">RuVector</h3>
-            <p class="text-text-muted text-sm leading-relaxed">给智能体的本地向量搜索与持久上下文。运行 <code class="text-accent">npx ruvector</code> 开始。</p>
-          </div>
-          <div class="spotlight-card rounded-2xl p-6 reveal delay-300">
-            <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-              <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            </div>
-            <h3 class="font-display font-semibold text-white mb-2">Cognitum One</h3>
-            <p class="text-text-muted text-sm leading-relaxed">面向环境智能的边缘基础设施，也是 Ruflo 底层引擎所在。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
+      </section>
     </main>
 
     <!-- Footer -->
-    <footer class="relative py-20 bg-bg border-t border-white/5">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-4 gap-12 mb-16">
+    <footer class="site-footer py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6">
+        <div class="grid md:grid-cols-4 gap-12 mb-14">
           <div class="md:col-span-2">
-            <a href="#" class="font-display font-bold text-2xl tracking-tight text-white mb-4 inline-block">
-              <span class="text-accent">Ru</span>flo
+            <a href="#top" class="flex items-center gap-2.5 text-paper mb-5 inline-flex">
+              <span class="logo-mark !bg-paper !text-ink" aria-hidden="true">R</span>
+              <span class="font-bold text-xl tracking-tight">Ruflo<span class="text-accent">.</span></span>
             </a>
-            <p class="text-text-muted leading-relaxed max-w-sm mt-4">
+            <p class="text-[#a39b84] leading-relaxed max-w-sm">
               Claude Code 与 Codex 的智能体元框架。100+ 专业智能体、集群协调、自学习记忆、联邦通信与企业级安全。
             </p>
           </div>
           <div>
-            <h4 class="font-display font-semibold text-white mb-4">资源</h4>
-            <ul class="space-y-3 text-sm text-text-muted">
-              <li><a href="https://github.com/ruvnet/ruflo/blob/main/docs/ruflo-explained.md" class="hover:text-accent transition-colors">Ruflo 详解</a></li>
-              <li><a href="https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md" class="hover:text-accent transition-colors">用户指南</a></li>
-              <li><a href="https://github.com/ruvnet/ruflo/blob/main/docs/STATUS.md" class="hover:text-accent transition-colors">当前状态</a></li>
-              <li><a href="https://github.com/ruvnet/claude-flow/issues" class="hover:text-accent transition-colors">GitHub Issues</a></li>
-              <li><a href="https://ruvnet.github.io/ruflo" class="hover:text-accent transition-colors">插件市场</a></li>
+            <h4 class="section-title text-base mb-4">资源</h4>
+            <ul class="space-y-3 text-sm text-[#a39b84]">
+              <li><a href="https://github.com/ruvnet/ruflo/blob/main/docs/ruflo-explained.md">Ruflo 详解</a></li>
+              <li><a href="https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md">用户指南</a></li>
+              <li><a href="https://github.com/ruvnet/ruflo/blob/main/docs/STATUS.md">当前状态</a></li>
+              <li><a href="https://github.com/ruvnet/claude-flow/issues">GitHub Issues</a></li>
+              <li><a href="https://ruvnet.github.io/ruflo">插件市场</a></li>
             </ul>
           </div>
           <div>
-            <h4 class="font-display font-semibold text-white mb-4">社区</h4>
-            <ul class="space-y-3 text-sm text-text-muted">
-              <li><a href="https://discord.com/invite/dfxmpwkG2D" class="hover:text-accent transition-colors">Discord</a></li>
-              <li><a href="https://ruv.io" class="hover:text-accent transition-colors">企业版</a></li>
-              <li><a href="https://cognitum.one" class="hover:text-accent transition-colors">技术支持</a></li>
-              <li><a href="https://github.com/ruvnet/ruflo" class="hover:text-accent transition-colors">上游仓库</a></li>
+            <h4 class="section-title text-base mb-4">社区</h4>
+            <ul class="space-y-3 text-sm text-[#a39b84]">
+              <li><a href="https://discord.com/invite/dfxmpwkG2D">Discord</a></li>
+              <li><a href="https://ruv.io">企业版</a></li>
+              <li><a href="https://cognitum.one">技术支持</a></li>
+              <li><a href="https://github.com/ruvnet/ruflo">上游仓库</a></li>
             </ul>
           </div>
         </div>
 
-        <div class="divider mb-8"></div>
+        <div class="border-t border-[#3a3527] mb-8"></div>
 
-        <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-text-dim">
-          <div class="flex items-center gap-4">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm text-[#8f8770]">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span class="inline-flex items-center gap-2">
               <span class="live-pulse"></span>
-              <span class="text-cyan-glow">系统在线</span>
+              <span class="text-paper font-mono text-xs">系统在线</span>
             </span>
-            <span class="text-text-dim">·</span>
-            <p>MIT — <a href="https://github.com/ruvnet" class="hover:text-accent transition-colors">RuvNet</a></p>
-            <span class="text-text-dim">·</span>
+            <span aria-hidden="true">·</span>
+            <p>MIT — <a href="https://github.com/ruvnet">RuvNet</a></p>
+            <span aria-hidden="true">·</span>
             <p>社区中文翻译，内容跟随上游 ruflo 主线</p>
           </div>
-          <div class="flex items-center gap-6">
-            <a href="https://flo.ruv.io/" class="hover:text-accent transition-colors">Web UI 测试版</a>
-            <a href="https://goal.ruv.io/" class="hover:text-accent transition-colors">目标规划器</a>
-            <a href="https://ruos.cognitum.one" class="hover:text-accent transition-colors">ruOS</a>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs">
+            <a href="https://flo.ruv.io/">Web UI 测试版</a>
+            <a href="https://goal.ruv.io/">目标规划器</a>
+            <a href="https://ruos.cognitum.one">ruOS</a>
           </div>
         </div>
       </div>
@@ -949,7 +871,7 @@ claude mcp add claude-flow -- npx ruflo@latest mcp start</pre>
 
     <button type="button" id="to-top" class="to-top" aria-label="回到顶部" hidden>
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19V5m0 0l-7 7m7-7l7 7" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19V5m0 0l-7 7m7-7l7 7" />
       </svg>
     </button>
 
