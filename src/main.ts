@@ -1,9 +1,64 @@
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 type CounterEl = HTMLElement & { dataset: { done?: string; counter?: string; suffix?: string } };
 
+/* ============ Mobile menu ============ */
+const navToggle = document.getElementById('nav-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+
+function setMenu(open: boolean) {
+  if (!navToggle || !mobileMenu) return;
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  mobileMenu.hidden = !open;
+  document.body.classList.toggle('menu-open', open);
+}
+
+navToggle?.addEventListener('click', () => {
+  setMenu(navToggle.getAttribute('aria-expanded') !== 'true');
+});
+mobileMenu?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => setMenu(false));
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') setMenu(false);
+});
+// A resize to desktop width must not leave a hidden scroll lock behind.
+const desktopQuery = window.matchMedia('(min-width: 768px)');
+desktopQuery.addEventListener('change', (e) => {
+  if (e.matches) setMenu(false);
+});
+
+/* ============ Copy buttons on code blocks ============ */
+document.querySelectorAll<HTMLElement>('.code-block').forEach((block) => {
+  const pre = block.querySelector('pre');
+  if (!pre) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'copy-btn';
+  button.textContent = '复制';
+  button.setAttribute('aria-label', '复制代码');
+  button.addEventListener('click', async () => {
+    const code = pre.innerText.trimEnd();
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = '已复制';
+      button.classList.add('copied');
+    } catch {
+      button.textContent = '复制失败';
+    }
+    window.setTimeout(() => {
+      button.textContent = '复制';
+      button.classList.remove('copied');
+    }, 1800);
+  });
+  block.append(button);
+});
+
 /* ============ Spotlight + 3D tilt cards ============ */
 document.querySelectorAll<HTMLElement>('.spotlight-card').forEach((card) => {
+  if (!finePointer) return;
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
     const mx = e.clientX - rect.left;
@@ -28,6 +83,10 @@ function animateCounter(el: CounterEl) {
   el.dataset.done = '1';
   const target = parseInt(el.dataset.counter ?? '0', 10);
   const suffix = el.dataset.suffix ?? '';
+  if (reduceMotion) {
+    el.textContent = target.toLocaleString() + suffix;
+    return;
+  }
   const duration = 1600;
   const start = performance.now();
   function tick(now: number) {
@@ -49,6 +108,7 @@ const observer = new IntersectionObserver(
         entry.target.classList.add('visible');
         const counter = entry.target.querySelector<CounterEl>('[data-counter]');
         if (counter && !counter.dataset.done) animateCounter(counter);
+        observer.unobserve(entry.target);
       }
     });
   },
@@ -56,16 +116,36 @@ const observer = new IntersectionObserver(
 );
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-/* ============ Scroll progress bar ============ */
+/* ============ Scroll progress bar + back to top ============ */
 const sp = document.getElementById('scroll-progress');
+const toTop = document.getElementById('to-top');
+
 function updateScroll() {
   const h = document.documentElement;
   const total = h.scrollHeight - h.clientHeight;
   const pct = total > 0 ? (h.scrollTop / total) * 100 : 0;
   if (sp) sp.style.width = pct + '%';
+  if (toTop) toTop.hidden = h.scrollTop < 640;
 }
-window.addEventListener('scroll', updateScroll, { passive: true });
+
+let scrollTicking = false;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      updateScroll();
+      scrollTicking = false;
+    });
+  },
+  { passive: true },
+);
 updateScroll();
+
+toTop?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+});
 
 /* ============ Cursor halo ============ */
 const halo = document.getElementById('cursor-halo');
@@ -73,21 +153,32 @@ let haloX = window.innerWidth / 2;
 let haloY = window.innerHeight / 2;
 let curX = haloX;
 let curY = haloY;
-window.addEventListener('mousemove', (e) => {
-  haloX = e.clientX;
-  haloY = e.clientY;
-  if (halo) halo.style.opacity = '1';
-});
-window.addEventListener('mouseleave', () => {
-  if (halo) halo.style.opacity = '0';
-});
+let haloFrame = 0;
+
+if (halo && finePointer && !reduceMotion) {
+  window.addEventListener(
+    'mousemove',
+    (e) => {
+      haloX = e.clientX;
+      haloY = e.clientY;
+      halo.style.opacity = '1';
+      if (!haloFrame) haloFrame = requestAnimationFrame(animateHalo);
+    },
+    { passive: true },
+  );
+  window.addEventListener('mouseleave', () => {
+    halo.style.opacity = '0';
+  });
+}
+
 function animateHalo() {
+  haloFrame = 0;
   curX += (haloX - curX) * 0.12;
   curY += (haloY - curY) * 0.12;
   if (halo) halo.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
-  requestAnimationFrame(animateHalo);
+  const still = Math.abs(haloX - curX) < 0.5 && Math.abs(haloY - curY) < 0.5;
+  if (!still) haloFrame = requestAnimationFrame(animateHalo);
 }
-if (!reduceMotion && halo) animateHalo();
 
 /* ============ Hero constellation network ============ */
 type Node = { x: number; y: number; vx: number; vy: number; r: number; hue: 'accent' | 'cyan' };
@@ -97,19 +188,21 @@ if (canvas && !reduceMotion) {
   const ctx = canvas.getContext('2d');
   let W = 0;
   let H = 0;
+  let raf = 0;
+  let onScreen = true;
   const NODES: Node[] = [];
-  const NODE_COUNT = window.innerWidth < 768 ? 24 : 48;
+  const NODE_COUNT = window.innerWidth < 768 ? 16 : 40;
   let mouseX = -9999;
   let mouseY = -9999;
 
   function resize() {
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas!.getBoundingClientRect();
     W = rect.width;
     H = rect.height;
-    canvas!.width = W * dpr;
-    canvas!.height = H * dpr;
-    ctx!.scale(dpr, dpr);
+    canvas!.width = Math.round(W * dpr);
+    canvas!.height = Math.round(H * dpr);
+    ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   function init() {
     NODES.length = 0;
@@ -124,7 +217,7 @@ if (canvas && !reduceMotion) {
       });
     }
   }
-  function draw() {
+  function render() {
     const c = ctx!;
     c.clearRect(0, 0, W, H);
     for (let i = 0; i < NODES.length; i++) {
@@ -177,22 +270,52 @@ if (canvas && !reduceMotion) {
       c.arc(n.x, n.y, n.r, 0, Math.PI * 2);
       c.fill();
     }
-    requestAnimationFrame(draw);
   }
+  function frame() {
+    raf = 0;
+    if (!onScreen || document.hidden) return;
+    render();
+    raf = requestAnimationFrame(frame);
+  }
+  function kick() {
+    if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+
   const heroSection = canvas.parentElement!;
-  heroSection.addEventListener('mousemove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    mouseX = e.clientX - r.left;
-    mouseY = e.clientY - r.top;
-  });
+  heroSection.addEventListener(
+    'mousemove',
+    (e) => {
+      const r = canvas.getBoundingClientRect();
+      mouseX = e.clientX - r.left;
+      mouseY = e.clientY - r.top;
+    },
+    { passive: true },
+  );
   heroSection.addEventListener('mouseleave', () => {
     mouseX = mouseY = -9999;
   });
+
+  new IntersectionObserver(
+    ([entry]) => {
+      onScreen = entry.isIntersecting;
+      kick();
+    },
+    { threshold: 0 },
+  ).observe(heroSection);
+
+  document.addEventListener('visibilitychange', kick);
+
+  let resizeTimer = 0;
   window.addEventListener('resize', () => {
-    resize();
-    init();
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      resize();
+      init();
+      kick();
+    }, 150);
   });
+
   resize();
   init();
-  draw();
+  kick();
 }
