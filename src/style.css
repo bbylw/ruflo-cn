@@ -498,6 +498,147 @@ nav.fixed {
   }
 }
 
+/* ===== Accessibility & polish ===== */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  background: #7c6afb;
+  color: #fff;
+  font-size: 0.875rem;
+  transition: top 0.2s ease;
+}
+.skip-link:focus-visible {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid #a89bfa;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+/* Mobile menu */
+.nav-toggle {
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  border: 1px solid #2a2a45;
+  color: #e2e2ea;
+  background: rgba(124, 106, 251, 0.06);
+}
+.nav-toggle:hover {
+  border-color: rgba(124, 106, 251, 0.5);
+}
+.mobile-menu {
+  gap: 0.25rem;
+  padding: 0.5rem 1.5rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(8, 8, 12, 0.96);
+}
+.mobile-menu[hidden] {
+  display: none;
+}
+.mobile-menu a {
+  padding: 0.7rem 0.5rem;
+  border-radius: 0.6rem;
+  color: #e2e2ea;
+  font-size: 0.95rem;
+}
+.mobile-menu a:hover {
+  background: rgba(124, 106, 251, 0.1);
+}
+
+/* Copy button on code blocks */
+.code-block {
+  position: relative;
+}
+.copy-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.4rem;
+  border: 1px solid #2a2a45;
+  background: rgba(19, 19, 31, 0.9);
+  color: #8a8a9e;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.code-block:hover .copy-btn,
+.copy-btn:focus-visible {
+  opacity: 1;
+}
+.copy-btn:hover {
+  color: #fff;
+  border-color: rgba(124, 106, 251, 0.5);
+}
+.copy-btn.copied {
+  color: #5eead4;
+  border-color: rgba(94, 234, 212, 0.4);
+}
+
+/* Back to top */
+.to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid #2a2a45;
+  background: rgba(19, 19, 31, 0.9);
+  color: #e2e2ea;
+  backdrop-filter: blur(8px);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.to-top:hover {
+  border-color: rgba(124, 106, 251, 0.6);
+  transform: translateY(-2px);
+}
+.to-top[hidden] {
+  display: none;
+}
+
+/* Pause the marquee on hover */
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-group {
+  display: contents;
+}
+
+/* Touch devices do not need the cursor halo */
+@media (hover: none) {
+  .cursor-halo {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
