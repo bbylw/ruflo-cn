@@ -531,6 +531,7 @@ body.menu-open {
 
 /* Mobile menu */
 .nav-toggle {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 2.25rem;
@@ -544,6 +545,7 @@ body.menu-open {
   border-color: rgba(124, 106, 251, 0.5);
 }
 .mobile-menu {
+  display: grid;
   gap: 0.25rem;
   padding: 0.5rem 1.5rem 1.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -637,6 +639,325 @@ body.menu-open {
   .cursor-halo {
     display: none;
   }
+}
+
+/* ===== Visual polish ===== */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --hairline: #202034;
+  --hairline-strong: rgba(124, 106, 251, 0.45);
+}
+
+::selection {
+  background: rgba(124, 106, 251, 0.35);
+  color: #fff;
+}
+
+/* Ambient light behind everything */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(760px 520px at 12% -6%, rgba(124, 106, 251, 0.11), transparent 70%),
+    radial-gradient(680px 460px at 92% 6%, rgba(94, 234, 212, 0.05), transparent 72%);
+}
+
+/* Section rhythm */
+@media (max-width: 767px) {
+  main > section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+@media (min-width: 768px) {
+  main > section:not(:first-child):not(.stats-strip) {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* Nav: scrolled state and links */
+header.fixed {
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+header.fixed nav {
+  transition: height 0.35s var(--ease-out);
+}
+header.fixed.is-scrolled {
+  background: rgba(8, 8, 12, 0.86);
+  border-bottom-color: rgba(124, 106, 251, 0.16);
+  box-shadow: 0 14px 40px -28px #000;
+}
+header.fixed.is-scrolled nav {
+  height: 3.5rem;
+}
+
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, #7c6afb, #5eead4);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+.nav-link.is-active {
+  color: #fff;
+}
+
+/* Buttons: light sweep */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -18px rgba(124, 106, 251, 0.9);
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.32) 48%, transparent 62%);
+  transform: translateX(-130%);
+  transition: transform 0.75s var(--ease-out);
+  pointer-events: none;
+}
+.btn-primary:hover::after {
+  transform: translateX(130%);
+}
+
+.btn-secondary {
+  backdrop-filter: blur(6px);
+}
+.btn-secondary:hover {
+  color: #fff;
+  box-shadow: 0 10px 26px -22px rgba(124, 106, 251, 0.8);
+}
+
+/* Cards: layered surface and hairline glow */
+.spotlight-card {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 45%);
+  border-color: var(--hairline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 20px 45px -38px #000;
+}
+.spotlight-card:hover {
+  border-color: var(--hairline-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 28px 55px -34px rgba(124, 106, 251, 0.32);
+}
+
+/* Icon tiles get a soft inner ring */
+.spotlight-card .rounded-xl,
+.spotlight-card .rounded-lg {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Section eyebrow numbering */
+.section-eyebrow {
+  letter-spacing: 0.14em;
+}
+.section-eyebrow::before {
+  width: 38px;
+}
+.eyebrow-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #5c5c70;
+}
+
+/* Reveal gains a small blur */
+.reveal {
+  filter: blur(6px);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out),
+    filter 0.7s var(--ease-out);
+}
+.reveal.visible {
+  filter: blur(0);
+}
+
+/* Hero proof row */
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  color: #8a8a9e;
+}
+.hero-proof span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.hero-proof b {
+  color: #e2e2ea;
+  font-weight: 600;
+}
+
+/* Stats: dividers between cells */
+.stat-cell {
+  position: relative;
+}
+@media (min-width: 768px) {
+  .stat-cell + .stat-cell::before {
+    content: '';
+    position: absolute;
+    left: -1rem;
+    top: 10%;
+    bottom: 10%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.08), transparent);
+  }
+}
+.stat-cell:hover .stat-num {
+  filter: drop-shadow(0 0 18px rgba(124, 106, 251, 0.45));
+}
+
+/* Code blocks: soft inner light and clearer copy button */
+.code-block {
+  background: linear-gradient(180deg, #0d0d17 0%, #0a0a12 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 24px 50px -40px #000;
+}
+.code-block pre {
+  tab-size: 2;
+}
+.code-block .text-text-dim:first-child {
+  letter-spacing: 0.02em;
+}
+
+/* Decorative glow inside the large bento card */
+.bento-glow {
+  position: absolute;
+  right: -18%;
+  bottom: -28%;
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 106, 251, 0.3), transparent 62%);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+/* Quick start step numbers */
+.step-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: #9a9aae;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 0.1rem 0.45rem;
+}
+
+/* Back to top with scroll ring */
+.to-top::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 999px;
+  background: conic-gradient(#7c6afb calc(var(--p, 0) * 1%), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Footer: gradient hairline and tidy links */
+footer {
+  position: relative;
+}
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 106, 251, 0.5), rgba(94, 234, 212, 0.3), transparent);
+}
+footer ul a {
+  display: inline-block;
+  transition:
+    color 0.2s ease,
+    transform 0.25s var(--ease-out);
+}
+footer ul a:hover {
+  transform: translateX(2px);
+}
+
+/* Mobile nav visibility does not depend on utility order */
+@media (min-width: 768px) {
+  .nav-toggle,
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* List rows inside cards */
+.spotlight-card li {
+  transition:
+    color 0.25s ease,
+    transform 0.25s var(--ease-out);
+}
+.spotlight-card li:hover {
+  color: #e2e2ea;
+  transform: translateX(2px);
+}
+
+/* Code block header bar */
+.code-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #8a8a9e;
+  font-size: 0.72rem;
+}
+.code-head .dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+}
+
+/* Table: softer grid, stronger hover */
+.feature-table tbody tr {
+  transition: background 0.25s ease;
+}
+.feature-table tr:hover td {
+  background: rgba(124, 106, 251, 0.05);
+}
+
+/* Scrollbar accent */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#3a3a60, #2a2a45);
 }
 
 @media (prefers-reduced-motion: reduce) {
